@@ -1,9 +1,10 @@
 ---
 title: "Who owns /campaign?"
 description: "My first two URL shorteners failed the actual job. A Kubernetes operator now checks path ownership, approval and traffic around each redirect."
-pubDate: 2026-11-01
+pubDate: 2026-12-01
 category: essay
-draft: true
+draft: false
+liveFrom: 2026-12-01
 tags: ["platform-engineering", "routing", "url-shorteners", "product"]
 ---
 
