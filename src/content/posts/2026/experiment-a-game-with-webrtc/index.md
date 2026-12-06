@@ -6,9 +6,13 @@ liveFrom: 2026-12-15
 category: experiment
 draft: false
 tags: ["webrtc", "experiments", "learning", "web"]
+cover: ./cover.png
+coverAlt: "QR P2P game logo with coloured squares and the words Scan, Tap, Win"
 ---
 
 One evening I built [qr-p2p](https://p2p.saltast.com) to try out WebRTC. The idea was simple: open a room on a big screen, scan a QR code with a phone, and play together. The TV shows the game and keeps the score, while the phones are the controllers. We move our dots towards targets and lift a finger to claim them, and the first player to ten points wins (or just "click" as fast as you can 😉).
+
+![QR P2P game logo with coloured squares and the words Scan, Tap, Win](./cover.png)
 
 <!-- Image idea: the game on the TV with phones joining. Alt: "The game on a TV with players using phones as controllers." Use example room codes and avoid personal details. -->
 
