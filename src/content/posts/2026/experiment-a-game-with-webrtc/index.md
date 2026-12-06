@@ -20,7 +20,7 @@ I wanted to understand how devices could talk to each other in a browser, and bu
 
 ## The introduction
 
-The phones need to find the TV before they can talk to it. A small WebSocket server helps with that introduction: the TV sends an offer, the phone answers, and they exchange possible network paths through the server. Once connected, the game messages travel over WebRTC data channels between the phones and the TV.
+The host was our TV, but it could be a laptop, tablet or another phone with a compatible browser. A small WebSocket server introduces each phone to the host: they exchange an offer, an answer and possible network paths. Once connected, game messages travel between them over WebRTC data channels.
 
 ![Diagram of a TV and phones exchanging game messages directly after a signaling server introduces them](./system-diagram.svg)
 
@@ -28,7 +28,7 @@ The phones need to find the TV before they can talk to it. A small WebSocket ser
 
 Each phone connects to the TV, not to the other phones. The TV forwards the players' moves, runs the game and keeps the score.
 
-I've only configured STUN, and no TURN server. As I understand it, STUN helps a device discover the address and port it appears to have from outside its network. WebRTC's ICE process tries possible paths between devices, including that address. STUN doesn't carry the game messages ... it helps the devices find a path. There's more in [MDN's introduction to the protocols](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Protocols).
+I've only configured STUN, and no TURN server. As I understand it, STUN helps a device discover its address and port from outside its network. WebRTC's ICE process tries possible paths, including that address. STUN doesn't carry the game messages ... it helps find a path. There's more in [MDN's introduction to the protocols](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Protocols).
 
 I also tried connecting a phone using mobile data instead of Wi-Fi. I had thought it would only work on the same network, but it worked! I didn't check which path the connection actually chose, so I can't say exactly how it got through. Next time I want to look at the selected connection in `chrome://webrtc-internals` on a laptop host and compare Wi-Fi with mobile data.
 
@@ -71,19 +71,25 @@ sequenceDiagram
 
 ## More players, more messages
 
-The game currently has a limit of eight players because I gave it eight distinct colours, not because WebRTC stops there. Each phone calculates its own pointer coordinates and sends them to the TV, which passes them on so everyone can see the dots. The TV checks the coordinates and acts as the referee when a player claims a target: it decides whether the claim hit and awards points.
+The game has a limit of eight players because I gave it eight distinct colours, not because WebRTC stops there. Each phone sends its pointer coordinates to the TV, which passes them on so everyone can see the dots. The TV acts as referee: it checks claims against targets and awards points.
 
-WebRTC doesn't require me to put the TV in the middle like this. The phones could connect directly to each other instead, but they would still need a way to agree on the score and who was first. In this game the TV makes those decisions. Add more players and there are more movements for it to receive and more phones to send each movement to ... and that could get expensive on older, slower hardware.
+WebRTC doesn't require the TV in the middle. The phones could connect directly to each other, but would still need a way to agree on the score and who was first. Add more players and there are more movements for the TV to receive and more phones to send each movement to ... and that could get expensive on older, slower hardware.
 
-Something like a quiz, where a phone sends an answer occasionally instead of constantly sharing a pointer, could be much less demanding. I haven't measured how many players either approach could support, though, and I wouldn't assume a classroom full of devices would work just because a family game did.
+Something like a quiz, with occasional answers instead of constant pointer movements, could be less demanding. I haven't measured how many players either approach could support, and a classroom full of devices is another matter.
 
-The network matters too. A school or corporate network might prevent devices from connecting directly, and I haven't tested this game on one. TURN can relay traffic through a server when a direct connection isn't possible, but then that server needs to carry the traffic and there is a cost to that. It isn't a guarantee that every network will allow a connection either.
+The network matters too. A school or corporate network might prevent direct connections, and I haven't tested this game on one. TURN can relay traffic through a server, but that has a cost and doesn't guarantee every network will allow a connection.
 
-I keep thinking about small applications for learning ... maybe a shared quiz, or another way for students to participate from their own devices while a teacher uses a common screen. It could also be interesting to enrich an existing service with a small interaction like this, without having every movement go through the application server.
+I keep thinking about small applications for learning ... maybe a shared quiz, or co-watching a video together in the same room, even when everyone is in different places. A teacher could pause the video to ask questions, or start a quiz in the middle of a stream ... friends could watch together across the country too.
+
+The video would still need to come from a video service, but the players could exchange small, occasional messages to keep playback in sync. I think that could be a really cool interactive learning experience, and a way for teachers to make use of our content ... but I haven't built or tested it yet.
+
+![Illustration of a teacher's video player sending play and pause messages to two students' players](./watching-together.svg)
+
+*An idea for watching together, not a feature I've built.*
 
 I don't know yet which of those ideas would actually help a teacher in their workday, or how the game/quiz/learning experience would behave on a real classroom network. I would like to try a less connection-intensive activity and test a TURN server too. Maybe I could add some debugging and quality-of-service measurements, like connection failures and delays, to learn where it struggles. But then I also need concent and ask if they want to share a small amount of technical information to help improve the service 🤔 I'd need to work out what to collect and how to explain it first.
 
-After those first tests with my youngest daughter, we sat down with the whole family and my mother-in-law to play together. Even my mother-in-law said "just one more time" 😄 ... so I think the game was fun!
+After those first tests with my youngest daughter, we sat down with the whole family and my mother-in-law to play together. Even my mother-in-law said "just one more time" 😄 ... so I think the game was fun! Find a friend and [try the game](https://p2p.saltast.com) 😉
 
 ## Links
 
