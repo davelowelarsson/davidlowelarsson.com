@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" role="img" aria-labelledby="title description">
+  <title id="title">An idea for watching together</title>
+  <desc id="description">A teacher's player sends occasional play and pause messages to two students' players. Each player receives video from a separate video service.</desc>
+  <rect width="1000" height="390" rx="12" fill="#05060d"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="500" y="46" text-anchor="middle" fill="#ffec27" font-size="24" font-weight="700">An idea for watching together</text>
+    <g fill="#0d1226" stroke="#f1f1ea" stroke-width="4">
+      <rect x="60" y="105" width="270" height="165" rx="10"/>
+      <rect x="670" y="85" width="270" height="112" rx="10"/>
+      <rect x="670" y="235" width="270" height="112" rx="10"/>
+    </g>
+    <g fill="#05060d">
+      <rect x="72" y="117" width="246" height="141" rx="3"/>
+      <rect x="682" y="97" width="246" height="88" rx="3"/>
+      <rect x="682" y="247" width="246" height="88" rx="3"/>
+    </g>
+    <g fill="#ffec27">
+      <path d="M183 158v58l46-29z"/>
+      <path d="M788 119v44l35-22z"/>
+      <path d="M788 269v44l35-22z"/>
+    </g>
+    <g fill="none" stroke="#29adff" stroke-width="4" stroke-dasharray="9 8">
+      <path d="M332 170 C445 170 535 141 665 141"/>
+      <path d="M332 205 C445 205 535 291 665 291"/>
+    </g>
+    <g fill="#29adff">
+      <path d="M653 132l16 9-16 9z"/>
+      <path d="M653 282l16 9-16 9z"/>
+    </g>
+    <rect x="385" y="152" width="185" height="42" rx="6" fill="#0d1226" stroke="#29adff" stroke-width="2"/>
+    <text x="477" y="179" text-anchor="middle" fill="#f1f1ea" font-size="19">play / pause</text>
+    <g fill="#f1f1ea" text-anchor="middle" font-size="20" font-weight="700">
+      <text x="195" y="300">Teacher's player</text>
+      <text x="805" y="75">Student's player</text>
+      <text x="805" y="225">Student's player</text>
+    </g>
+    <text x="500" y="370" text-anchor="middle" fill="#a3a7c7" font-size="17">Each player also needs access to the video</text>
+  </g>
+</svg>
