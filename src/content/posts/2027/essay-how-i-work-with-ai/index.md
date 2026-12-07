@@ -13,7 +13,7 @@ I'm writing this post with help from AI. I told it what I've been thinking about
 
 AI helps me write and build things I might not have done otherwise. But as it takes on more work, how do I know what we make is right ... and what happens to the parts I enjoy?
 
-<!-- Image placeholder: this essay being discussed and revised with an agent. Alt: A draft essay and notes from a conversation about how it should change. -->
+![A draft essay and notes from a conversation about how it should change.](./revising-with-an-agent.png)
 
 I use AI here on the blog to get thoughts down that I probably wouldn't have written otherwise. I've even got a [voice guide](https://github.com/davelowelarsson/davidlowelarsson.com/blob/main/.claude/skills/draft-post/VOICE.md) and a writing skill to help it get closer to how I write. It still needs me to read it, say when it doesn't sound like me, and work through the words together ... as this post shows 😉.
 
@@ -29,7 +29,7 @@ So I have several steps that help me build confidence. I usually ask for a local
 
 We commonly have smoke tests and load tests on the way out too, checking what should work and whether the application can handle the load we expect. We usually have "PR apps", preview apps based on a pull request that stand up the whole application and its dependencies, of course a staging environment we can test before reaching production. These checks and processes make me trust the system more, but I still need to try the final solution and see if it does what I wanted ... passing tests won't help much if we've built the wrong thing.
 
-<!-- Image placeholder: the checks around a change, from agent reviews and tests to trying the deployed application. Alt: A sketch of the checks used before and after deploying a change. -->
+![A sketch of the checks used before and after deploying a change.](./checks-around-a-change.png)
 
 ## Leaning more into AI .. or going back?
 
@@ -49,7 +49,7 @@ I can't remember when I last wrote code by hand, it feels like a very long time 
 
 At the same time, I enjoy how much easier it is to get help and build something useful for other people. I don't know what my role as an engineer will look like in a few years, or if I'll need to do something entirely different, but I want the work to be fun as well as stable and fast. Maybe the parts we enjoy will change too ... we'll see.
 
-<!-- Image placeholder: a workspace with a notebook or sketch alongside an agent session. Alt: Notes and an AI coding session open while working through an idea. -->
+![Notes and an AI coding session open while working through an idea.](./thinking-alongside-an-agent.png)
 
 ## Links
 
