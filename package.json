@@ -21,23 +21,23 @@
     "verify": "npm run lint && npm run typecheck && npm run test && npm run e2e"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.6",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.4.13",
-    "markdown-it": "^15.0.3",
+    "markdown-it": "^15.1.0",
     "mermaid": "^12.4.0",
-    "sanitize-html": "^2.18.2"
+    "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "^2.6.9",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11",
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
     "@types/sanitize-html": "^2.16.2",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "wrangler": "^4.169.0",
+    "wrangler": "^4.176.0",
     "yaml": "^2.9.1"
   },
   "overrides": {
