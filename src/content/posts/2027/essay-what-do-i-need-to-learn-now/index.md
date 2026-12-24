@@ -10,9 +10,9 @@ cover: ./thinking-alongside-an-agent.png
 coverAlt: Notes and an AI coding session open while working through an idea.
 ---
 
-Several coworkers have talked about spending their time reviewing code. We wait for AI to write the code, AI writes the tests, wait for CI, deploy, and then verify. Before, it felt like we were doing something active and engaging ... now it can feel like "prompting", waiting and reading. So much reading 😅 ... and then we do it all over again. And we never really get to pause, to think ... because we get a "poke" by a completed task by the AI which we need to read through.
+I can't remember when I last wrote code by hand, it feels like a very long time ago. Several coworkers have talked about spending their time reviewing code. We wait for AI to write the code, AI writes the tests, wait for CI, deploy, and then verify. Before, it felt like we were doing something active and engaging ... now it can feel like "prompting", waiting and reading. So much reading 😅 ... and then we do it all over again. And we never really get to pause, to think ... because we get a "poke" by a completed task by the AI which we need to read through.
 
-I can't remember when I last wrote code by hand, it feels like a very long time ago. In my last post I wrote about [how I use AI to write this blog](/posts/essay-how-i-work-with-ai/), and it left me with a bigger question. If this is how I work now, what do I need to learn?
+In my last post I wrote about [how I use AI to write this blog](/posts/essay-how-i-work-with-ai/), and it left me with a bigger question. If this is how I work now, what do I need to learn?
 
 ![Notes and an AI coding session open while working through an idea.](./thinking-alongside-an-agent.png)
 
@@ -40,6 +40,8 @@ Farcic's advice is to go wide, and to earn experience by running real things, wa
 
 It's also what we practise on our [Game Days](/posts/essay-practising-incidents-together/), where systems actually break and we have to work it out together. An agent can explain almost anything, but we still need the experience and knowledge to "smell" when something seems wrong.
 
+So I think that's what I need to learn now, to lift my perspective and look at the whole picture, a bit like Viktor talks about in his video. When the agents handle the details we need to zoom out, look at bigger pieces of the puzzle and understand more parts of the system.
+
 ## What happens when it goes wrong?
 
 Tests were our guardrails before. They allowed several developers to "run" in the same codebase, and they caught something when we missed it. But if an agent writes both the code and the tests, and can change them, how do I know a passing test still checks what I wanted?
@@ -52,9 +54,7 @@ AI keeps getting better, and [researchers have found](https://arxiv.org/abs/2511
 
 ## What do I get to do?
 
-I think we need to lift our perspective and look at the whole picture, a bit like Viktor talks about in his video. When the agents handle the details we need to zoom out, look at bigger pieces of the puzzle and understand more parts of the system.
-
-That might be good ... but I feel like we're losing something along the way, some understanding and love for the code. I miss thinking things through, learning by doing, and getting that "eureka" moment when something clicks.
+Zooming out might be good ... but I feel like we're losing something along the way, some understanding and love for the code. I miss thinking things through, learning by doing, and getting that "eureka" moment when something clicks.
 
 At the same time, I enjoy how much easier it is to get help and build something useful for other people, and deliver value to our users faster than ever before. I don't know what my role as an engineer (or as a manager or tech lead) will look like in a few years, or if I'll need to do something entirely different, but I want the work to be fun as well as stable and fast. Maybe the parts we enjoy will change too ... we'll see.
 
