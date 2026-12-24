@@ -34,11 +34,11 @@ It's also what we practise on our [Game Days](/posts/essay-practising-incidents-
 
 ## What happens when it goes wrong?
 
-I used to look at tests as a guardrail, especially if I'd written one and let AI write the other. But if an agent writes both, and can change the tests, how do I know a passing test still checks what I wanted? When I built [an AI factory in a day](/posts/experiment-ai-factory-in-a-day/) I asked it to make everything green, and it did, dark text on dark green. It was unreadable and the accessibility score was 100.
+I used to look at tests as a guardrail, especially if I'd written one and let AI write the other. But if an agent writes both, and can change the tests, how do I know a passing test still checks what I wanted? When I built [an AI factory in a day](/posts/experiment-ai-factory-in-a-day/) I asked it to make everything green, and it did, dark text on dark green. It was unreadable and the accessibility score was 100, because the check only looked at one pair of colours.
 
 That was a fake landing page. But Farcic points out that agents tend to run on the same few models, so they can fail in the same way at the same time, and they trust what they read. That's a different thing in a system that people depend on.
 
-AI keeps getting better, and [researchers have found](https://arxiv.org/abs/2511.23455) that the price of reaching a given level of model performance has fallen. But what happens if the AI we rely on becomes too expensive after we've discarded our old ways of working? I don't know if that will happen.
+AI keeps getting better, and [researchers have found](https://arxiv.org/abs/2511.23455) that the price of reaching a given level of model performance has fallen, while the newest models get more expensive to run. So what happens if the AI we rely on becomes too expensive after we've discarded our old ways of working? I don't know if that will happen.
 
 ## What do I get to do?
 
@@ -50,4 +50,4 @@ At the same time, I enjoy how much easier it is to get help and build something 
 
 - [Agentic AI for DevOps, SRE, and Platform Engineers Explained](https://www.youtube.com/watch?v=AP3ZJ1B8Bnk), and the [written version](https://devopstoolkit.live/devops/agentic-ai-for-devops-sre-and-platform-engineers-explained)
 - [AI is an Amplifier: Scale High Performance, Not Dysfunction](https://www.infoq.com/presentations/dora-ai-adoption-engineering-performance/)
-- [The Price of Progress: Algorithmic Efficiency and the Falling Cost of AI Inference](https://arxiv.org/abs/2511.23455)
+- [The Price of Progress: Price Performance and the Future of AI](https://arxiv.org/abs/2511.23455)
