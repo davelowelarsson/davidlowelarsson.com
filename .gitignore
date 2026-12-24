@@ -46,5 +46,8 @@ src/content/**/*.mp3
 src/content/**/*.wav
 src/content/**/*.ogg
 
+# personal "last seen" log written by `npm run schedule`
+.schedule-log.jsonl
+
 # playwright-mcp scratch snapshots
 .playwright-mcp/

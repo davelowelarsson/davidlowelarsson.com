@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { liveFromHasPassed } from './posts';
+import { liveFromHasPassed } from './posts.ts';
 
 /**
  * Non-draft posts whose `liveFrom` has not yet arrived, found by scanning

@@ -11,7 +11,8 @@ seat for all writing; do not draft post content into issues unasked.
 
 ## The shape
 
-- Work in **cycles** of ~2 weeks, aiming for **1–2 posts/week**.
+- Work in **cycles** of ~2 weeks, aiming for **one post per cycle**. One a month
+  is the floor, not a failure. A useful TIL counts.
 - Each cycle is exactly two GitHub things — nothing more (**no GitHub Project**,
   see `adr/0004`):
   1. A **milestone** `Content cycle N` with a due date (the deadline container +
@@ -40,18 +41,11 @@ that completes.
 ## Current cycle
 
 Locator that survives renumbering: **the open issue labelled `content` whose
-title starts `Content roadmap — cycle`.** Trust the locator, not the snapshot
-below — the snapshot is dated for a reason, and a closed tracker named here has
-simply gone stale.
+title starts `Content roadmap — cycle`.**
 
-As of 2026-08-07:
-
-- Tracker: **#93** — Content roadmap, cycle 2
-- Flagship writes: **#38** (Gateway API migration), **#39** (alt-text @ 20k)
-- Milestone: **Content cycle 2**
-
-Cycle 1 (**#40**, milestone due 2026-07-31) is closed: it published 11 Posts and
-filled the schedule through 2026-09-24.
+For what is due and what is scheduled, run `npm run schedule` (agents: add
+`-- --no-log`). Post
+frontmatter on `main` is the schedule; the tracker is the plan.
 
 ## Editorial principles
 
@@ -66,10 +60,10 @@ filled the schedule through 2026-09-24.
   thread (e.g. the 2020 rpi-cluster next to today's home-lab topology). The old
   and the new cross-link; readers feel the arc from *then* to *now*. Prefer
   publishing archive material this way rather than in a lump.
-- **One thread at a time.** Let each post breathe; ~1–2/week.
+- **One thread at a time.** Let each post breathe.
 - **Merge ≠ publish.** Drafts are invisible in production, so merging is safe
-  cleanup. Publishing is a small PR that flips `draft: false` (+ a field-guide
-  line if it introduces an Astro concept).
+  cleanup. Publishing is a small PR that flips `draft: false` and sets `liveFrom`
+  (+ a field-guide line if it introduces an Astro concept).
 - **Redaction (public repo).** Two gates, both must pass before anything ships:
   (1) no secrets / internal hostnames / cluster names / configs; (2) work that
   belongs to the employer is not yours to publish until cleared — keep it about
@@ -79,8 +73,8 @@ filled the schedule through 2026-09-24.
 
 1. Open the current tracker issue. Work its checklist top-down; tick boxes as you
    ship. Respect the target dates as nudges, not law.
-2. For a "flip drafted post live" line: read the draft, `npm run verify`, flip
-   `draft: false`, PR, merge.
+2. For a "flip drafted post live" line: read the draft, flip `draft: false`,
+   set `liveFrom`, run the post-only checks in `AGENTS.md`, PR, merge.
 3. For a flagship line: work its linked `content` issue's brief. Draft on a
    branch, review on the preview URL, redact, verify, flip, merge.
 4. When the checklist is done (or the milestone's due date arrives), run the
