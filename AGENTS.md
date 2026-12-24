@@ -1,31 +1,26 @@
-## Development
+## Setup
 
-When starting the dev server, use background mode:
-
-```
-astro dev --background
-```
-
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- Work on a branch from a freshly fetched `origin/main`, in a worktree if the
+  main checkout has uncommitted work.
+- If a check fails in a way your change can't explain, run
+  `npm ls --depth=0` first. If it reports `invalid` or `missing`, run `npm ci`.
+- If e2e says `Executable doesn't exist`, run `npx playwright install chromium`.
+- Versions live in `package.json` and `.node-version`. Read them there, and
+  don't repeat them in docs.
+- Dev server: `npx astro dev --background`, then `npx astro dev stop`,
+  `status` or `logs`.
+- Check the [Astro docs](https://docs.astro.build) for the installed version
+  before relying on an Astro API.
 
 ## Project working agreement
 
-- **TDD, always**: red before green. Pure logic lives in `src/lib/` (Vitest);
-  components with behavior get Container API tests (`*.test.ts` next to the
-  `.astro` file). `npm run verify` must pass before any commit.
+- **Code changes**: TDD, always red before green. Pure logic lives in `src/lib/`
+  (Vitest); components with behavior get Container API tests (`*.test.ts` next
+  to the `.astro` file). `npm run verify` must pass before any commit.
+- **Post-only changes** (text, frontmatter and images inside a Post's bundle):
+  no TDD and no local e2e; CI runs e2e on the PR. Before committing, run
+  `npm run lint && npm run typecheck && npm test`. Fixtures count as code.
+- **Docs-only changes**: check the claims against the repo; no test run needed.
 - **Domain language**: `CONTEXT.md` is the glossary (Post, Category, Draft,
   Preview Deployment). Use its terms in code and copy. Decisions with real
   trade-offs go to `docs/adr/`.
@@ -37,16 +32,22 @@ Consult these guides before working on related tasks:
   `src/`.
 - **Drafts**: `SHOW_DRAFTS` (build-time, `astro:env/server`) is the only draft
   switch. Preview deploys build with it `true`, production with `false`.
+- **Scheduling**: a Post publishes itself when it is on `main` with
+  `draft: false` and its `liveFrom` date has arrived (a daily build picks it
+  up). Without `liveFrom` it goes live on merge. Post frontmatter on `main` is
+  the schedule; the roadmap issue is only the plan. To see what is out and what
+  is next, run `npm run schedule -- --no-log` after a `git fetch`. Leave out
+  `--no-log` only when David asks: a logged run resets his "NEW" marks.
 - **Post-push checks**: use judgment. Monitor GitHub Actions jobs/workflows when
   the change's risk or scope makes remote CI meaningful, or the task asks for
   it; a routine prose/docs edit does not require monitoring after appropriate
   local validation. Do not wait for, poll, or inspect the Cloudflare Preview
   Deployment unless the task concerns deployment behavior, or David asks for
   the URL or a deployed visual check.
-- **Publishing cadence**: posts ship on a self-renewing ~2-week cycle tracked in
-  GitHub issues, not ad-hoc. Before proposing what/when to publish, read
-  `docs/publishing-routine.md` and the open `content`-labelled `Content roadmap`
-  issue. David drives all writing — never draft post content into issues unasked.
+- **Publishing cadence**: aim for one Post every two weeks; one a month is the
+  floor. Cycles renew themselves through GitHub issues. Before proposing
+  what/when to publish, read `docs/publishing-routine.md` and the open
+  `content`-labelled `Content roadmap` issue. David drives all writing — never draft post content into issues unasked.
 - **Voice**: any work on post prose — drafting, editing, reviewing tone — goes
   through the `/draft-post` skill (`.claude/skills/draft-post/`), which loads
   David's voice guide (`VOICE.md`, Tier 1 canon). Never draft or revise post

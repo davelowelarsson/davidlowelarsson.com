@@ -1,5 +1,5 @@
 import { z } from 'astro/zod';
-import { CATEGORIES } from './posts';
+import { CATEGORIES } from './posts.ts';
 
 /**
  * A real Swedish-local wall-clock: "YYYY-MM-DD" or "YYYY-MM-DDTHH:mm", where the

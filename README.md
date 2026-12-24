@@ -1,7 +1,8 @@
 # davidlowelarsson.com
 
-Personal site of David Lowe Larsson. Astro 7, fully static, deployed to
-Cloudflare Workers via GitHub Actions.
+Personal site of David Lowe Larsson. Built with Astro, fully static, deployed to
+Cloudflare Workers via GitHub Actions. Versions live in `package.json` and
+`.node-version`.
 
 ## Develop
 
@@ -161,8 +162,14 @@ warning; the build and deploy never fail because of it.
    `Version Preview URL: https://<hash>-davidlowelarsson-com...workers.dev`
    line) — every push gets a fresh URL
 4. Review on any device; iterate by pushing to the branch
-5. Ready? Flip `draft: false` (or keep drafting), merge — `main` deploys
-   production with drafts hidden
+5. Ready? Flip `draft: false`, set `liveFrom: YYYY-MM-DD` to schedule it (leave
+   it out to publish on merge), and merge. A daily build publishes scheduled
+   posts on their date
+
+`npm run schedule` lists what was published since you last ran it and what is
+scheduled next, and flags posts that aren't on `origin/main` yet. It remembers
+the last run in a gitignored `.schedule-log.jsonl`; add `-- --no-log` to look
+without updating it.
 
 ## Publishing routine (editorial cadence)
 
