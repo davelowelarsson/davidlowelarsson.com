@@ -2,8 +2,9 @@
 title: "How I work with AI"
 description: "Agents help me build and check things faster, but I'm still thinking about what I learn, what I trust, and where the fun in the work goes."
 pubDate: 2027-01-07
+liveFrom: 2027-01-07
 category: essay
-draft: true
+draft: false
 tags: ["ai", "software-engineering", "developer-experience", "devsecops"]
 ---
 
