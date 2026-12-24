@@ -26,15 +26,15 @@ In 2013 I wrote about [moving this site from FTP to Git](/posts/git-the-new-svn/
 
 ## What do I trust?
 
-With code I have several steps that help me build confidence. I usually ask for a local review before I push, then a remote agent reviews the PR, and what they find can make the solution better than what we started with. Back in May I found AI reviews were almost never helpful, but now they almost always make the code better ... I can almost count the exceptions on one hand.
-
-We commonly have smoke tests and load tests on the way out too, and "PR apps", preview apps based on a pull request that stand up the whole application and its dependencies. These checks make me trust the system more, but I still need to try the final solution and see if it does what I wanted ... passing tests won't help much if we've built the wrong thing.
+The same checks run on a post as on a code change. They tell me that the page builds and that a draft doesn't leak out, but not if it's worth reading.
 
 ![A sketch of the checks used before and after deploying a change.](./checks-around-a-change.png)
 
-It's the same with a post. The checks tell me that the page builds and that a draft doesn't leak out, but not if it's worth reading. For this one I asked a second model for a review, and it pointed out that the writing process, the thing I wanted to write about, was mostly missing. It was right.
+So I ask for reviews too, just like I do with code. Back in May I found AI reviews were almost never helpful, but now they almost always make the code better ... I can almost count the exceptions on one hand. For this post I asked a second model, and it agreed that the writing process, the thing I wanted to write about, was mostly missing.
 
-I still have to decide though. I wrote about [who owns the code AI writes](/posts/essay-ai-code-ownership/) this summer and I think it's the same here ... my name is on it.
+The preview works like the "PR apps" we have at work, where a pull request stands up the whole application so we can try it. I still need to try the final solution and see if it does what I wanted ... passing tests won't help much if we've built the wrong thing.
+
+I still have to decide though. I wrote about [who owns the code AI writes](/posts/essay-ai-code-ownership/) last summer and I think it's the same here ... my name is on it.
 
 ## What does it cost me?
 
@@ -44,7 +44,7 @@ But I also get something finished and published, which was always an issue befor
 
 ## Released, but not finished
 
-So publishing isn't the end. I fixed typos in that ownership post the same day it went live, and I can always come back and rework something later.
+I fixed typos in that ownership post the same day it went live, so publishing isn't really the end.
 
 It's also a safe place to explore this way of working. If an agent gets something wrong here I fix a blog post, nobody loses a service they depend on.
 

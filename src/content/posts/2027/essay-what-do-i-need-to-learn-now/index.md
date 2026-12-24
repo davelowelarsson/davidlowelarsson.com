@@ -12,7 +12,7 @@ coverAlt: Notes and an AI coding session open while working through an idea.
 
 I can't remember when I last wrote code by hand, it feels like a very long time ago. Several coworkers have talked about spending their time reviewing code. We wait for AI to write the code, AI writes the tests, wait for CI, deploy, and then verify. Before, it felt like we were doing something active and engaging ... now it can feel like "prompting", waiting and reading. So much reading 😅 ... and then we do it all over again. And we never really get to pause, to think ... because we get a "poke" by a completed task by the AI which we need to read through.
 
-In my last post I wrote about [how I use AI to write this blog](/posts/essay-how-i-work-with-ai/), and it left me with a bigger question. If this is how I work now, what do I need to learn?
+In my last post I wrote about [how I use AI to write this blog](/posts/essay-this-post-was-a-pull-request/), and it left me with a bigger question. If this is how I work now, what do I need to learn?
 
 ![Notes and an AI coding session open while working through an idea.](./thinking-alongside-an-agent.png)
 
