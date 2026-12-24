@@ -44,7 +44,7 @@ But I also get something finished and published, which was always an issue befor
 
 ## Released, but not finished
 
-So publishing isn't the end. I fixed typos in that ownership post the same day it went live, and there's now an "updated" date next to the publish date, so it's clear when something has changed.
+So publishing isn't the end. I fixed typos in that ownership post the same day it went live, and I can always come back and rework something later.
 
 It's also a safe place to explore this way of working. If an agent gets something wrong here I fix a blog post, nobody loses a service they depend on.
 
