@@ -17,7 +17,7 @@ Well, almost. We had forgotten a webhook from GitHub that needed to reach someth
 
 ## Why change it at all?
 
-Almost everything we run in Kubernetes at work is reached through one front door, and for years that door was ingress-nginx. In November 2025 the Kubernetes project announced that [it would be retired](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) in March 2026, and recommended moving to the Gateway API.
+Almost everything we run in Kubernetes at work is reached through one front door, and for years that door was ingress-nginx. In November 2025 the Kubernetes project announced that [it would be retired](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/), and recommended moving to the Gateway API. It would keep working after March 2026, but there would be no more fixes.
 
 Nothing was broken, and we wanted to keep it that way. So we decided to keep using nginx until the new paths had proven that they worked as expected. But how do we know that they do?
 
