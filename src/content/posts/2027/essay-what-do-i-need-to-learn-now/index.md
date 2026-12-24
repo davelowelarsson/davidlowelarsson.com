@@ -24,7 +24,15 @@ Viktor Farcic takes that a lot further in [his video about agentic AI for DevOps
 
 In his [talk about DORA and AI adoption](https://www.infoq.com/presentations/dora-ai-adoption-engineering-performance/), Nathen Harvey asks whether it's time for code reviews to go away, and suggests putting that effort into better guardrails and understanding what we're building. If a review is there to share knowledge, I can now ask an agent about the code whenever I need to. But that assumes the code is correct and never has mistakes, and I'm not sure I'm ready to make that assumption 🤔.
 
-But maybe we did migrations one route at a time because a bigger change took so long? If AI lets us rebuild an application in Rust or Go, or make changes that used to take years in days or weeks, why are we still working the way we used to? I don't know when that becomes the right choice ... but I don't want to dismiss it just because the old way feels safer.
+## When a change gets cheap
+
+A big migration used to take months. We did it one small piece at a time, partly because it was safer but also because there was no other way to fit it in. Now I think an agent can do a lot of that work in a day or two, and with tests, load tests and PR apps we can check that it works as expected before anyone depends on it.
+
+Uncle Bob has a nice picture of this in [a talk with Matt Pocock](https://www.youtube.com/watch?v=zcLPGC-tvgk&t=2400s). If every change to a house cost one dollar, why would you pay an architect for the perfect plan? You would just build it, walk around in it and move the stairs if they're in the wrong place.
+
+So much of how we work, agile, DevOps, the whole process, is there because building something took a lot of time and effort, while stakeholders and users kept expecting something new. If something that took six months now takes two weeks, that turns the world of coding upside down. But Matt also points out that the planning and the review still take the same time, and we can still build the wrong thing ... so maybe that's where the work is now.
+
+In [Who owns the code AI writes?](/posts/essay-ai-code-ownership/) I wrote about a big refactor that worked, but we decided not to merge it because no one in the team could really understand all of it. I still think that was right at the time. But the landscape is changing so fast, and my trust in AI is rising with it, so a bigger and more complicated change might be more viable now than it was then.
 
 ## What do I lean into?
 
@@ -38,7 +46,7 @@ I used to look at tests as a guardrail, especially if I'd written one and let AI
 
 That was a fake landing page. But Farcic points out that agents tend to run on the same few models, so they can fail in the same way at the same time, and they trust what they read. That's a different thing in a system that people depend on.
 
-AI keeps getting better, and [researchers have found](https://arxiv.org/abs/2511.23455) that the price of reaching a given level of model performance has fallen, while the newest models get more expensive to run. So what happens if the AI we rely on becomes too expensive after we've discarded our old ways of working? I don't know if that will happen.
+AI keeps getting better, and [researchers have found](https://arxiv.org/abs/2511.23455) that the price of reaching a given level of model performance has fallen, while the newest models get more expensive to run. So what happens if we lean into this new tool, discard our old ways of working, and then it becomes too expensive for us to use? I don't know if that will happen.
 
 ## What do I get to do?
 
@@ -50,4 +58,5 @@ At the same time, I enjoy how much easier it is to get help and build something 
 
 - [Agentic AI for DevOps, SRE, and Platform Engineers Explained](https://www.youtube.com/watch?v=AP3ZJ1B8Bnk), and the [written version](https://devopstoolkit.live/devops/agentic-ai-for-devops-sre-and-platform-engineers-explained)
 - [AI is an Amplifier: Scale High Performance, Not Dysfunction](https://www.infoq.com/presentations/dora-ai-adoption-engineering-performance/)
+- [Uncle Bob on Software Fundamentals in the Age of AI](https://www.youtube.com/watch?v=zcLPGC-tvgk)
 - [The Price of Progress: Price Performance and the Future of AI](https://arxiv.org/abs/2511.23455)
