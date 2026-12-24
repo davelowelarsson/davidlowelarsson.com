@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="560" viewBox="0 0 600 560" role="img" aria-labelledby="t d">
+  <title id="t">The ladder of trust</title>
+  <desc id="d">A ladder with five steps. From the bottom: compare both paths, one application at a time, colleagues go first, keep both running, switch the users.</desc>
+  <style>
+    .bg { fill: #f7f5ef; } .ink { fill: #22252a; } .muted { fill: #646870; }
+    .axis { stroke: #b9b4a8; } .old { stroke: #a84b37; } .new { stroke: #226f9d; }
+    .oldt { fill: #a84b37; } .newt { fill: #226f9d; } .note { stroke: #22252a; }
+    .rail { stroke: #8a6a44; } .rung { stroke: #b98d5a; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1b1d20; } .ink { fill: #f1f1ed; } .muted { fill: #b2b3b1; }
+      .axis { stroke: #55595e; } .old { stroke: #e27a61; } .new { stroke: #67acd4; }
+      .oldt { fill: #e27a61; } .newt { fill: #67acd4; } .note { stroke: #f1f1ed; }
+      .rail { stroke: #a9835a; } .rung { stroke: #cfa470; }
+    }
+  </style>
+  <rect class="bg" width="600" height="560" rx="8" />
+  <g>
+    <line class="rung" x1="70" y1="110" x2="190" y2="110" stroke-width="12" stroke-linecap="round" />
+    <line class="rung" x1="70" y1="202" x2="190" y2="202" stroke-width="12" stroke-linecap="round" />
+    <line class="rung" x1="70" y1="294" x2="190" y2="294" stroke-width="12" stroke-linecap="round" />
+    <line class="rung" x1="70" y1="386" x2="190" y2="386" stroke-width="12" stroke-linecap="round" />
+    <line class="rung" x1="70" y1="478" x2="190" y2="478" stroke-width="12" stroke-linecap="round" />
+  </g>
+  <g fill="none" stroke-width="14" stroke-linecap="round"><path class="rail" d="M70 52V528M190 52V528" /></g>
+  <g font-family="system-ui, sans-serif">
+    <text class="muted" x="232" y="118" font-size="24" font-weight="650">5</text><text class="ink" x="262" y="118" font-size="24">Switch the users</text>
+    <text class="muted" x="232" y="210" font-size="24" font-weight="650">4</text><text class="ink" x="262" y="210" font-size="24">Keep both running</text>
+    <text class="muted" x="232" y="302" font-size="24" font-weight="650">3</text><text class="ink" x="262" y="302" font-size="24">Colleagues go first</text>
+    <text class="muted" x="232" y="394" font-size="24" font-weight="650">2</text><text class="ink" x="262" y="394" font-size="24">One application at a time</text>
+    <text class="muted" x="232" y="486" font-size="24" font-weight="650">1</text><text class="ink" x="262" y="486" font-size="24">Compare both paths</text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="t d">
+  <title id="t">The big X</title>
+  <desc id="d">An illustration, not real data. Over time the nginx line falls from high to low while the Gateway API line rises from low to high. They cross in the middle, where a note says almost nothing happened.</desc>
+  <style>
+    .bg { fill: #f7f5ef; } .ink { fill: #22252a; } .muted { fill: #646870; }
+    .axis { stroke: #b9b4a8; } .old { stroke: #a84b37; } .new { stroke: #226f9d; }
+    .oldt { fill: #a84b37; } .newt { fill: #226f9d; } .note { stroke: #22252a; }
+    .rail { stroke: #8a6a44; } .rung { stroke: #b98d5a; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1b1d20; } .ink { fill: #f1f1ed; } .muted { fill: #b2b3b1; }
+      .axis { stroke: #55595e; } .old { stroke: #e27a61; } .new { stroke: #67acd4; }
+      .oldt { fill: #e27a61; } .newt { fill: #67acd4; } .note { stroke: #f1f1ed; }
+      .rail { stroke: #a9835a; } .rung { stroke: #cfa470; }
+    }
+  </style>
+  <rect class="bg" width="640" height="420" rx="8" />
+  <g fill="none" stroke-width="2"><path class="axis" d="M56 40V350H600" /></g>
+  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path class="old" d="M62 98C82 88 96 106 118 96S156 104 180 100C260 100 270 178 320 212S400 330 470 334C500 338 530 332 594 336" />
+    <path class="new" d="M62 334C86 338 100 330 122 336S160 332 180 330C260 326 270 246 320 212S400 102 470 98C496 92 516 106 540 96S574 102 594 98" />
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="24" font-weight="650">
+    <text class="oldt" x="76" y="72">nginx</text>
+    <text class="newt" x="594" y="72" text-anchor="end">Gateway API</text>
+  </g>
+  <circle class="note" cx="320" cy="212" r="20" fill="none" stroke-width="3" />
+  <path class="note" d="M345 212H392" fill="none" stroke-width="3" stroke-linecap="round" />
+  <g font-family="system-ui, sans-serif" font-size="22"><text class="ink" x="402" y="206">almost nothing</text><text class="ink" x="402" y="233">happened</text></g>
+  <g font-family="system-ui, sans-serif" font-size="18"><text class="muted" x="600" y="384" text-anchor="end">time</text><text class="muted" x="56" y="384">traffic (illustration, not real data)</text></g>
+</svg>
