@@ -1,0 +1,53 @@
+---
+title: "What do I need to learn now?"
+description: "Agents write more and more of the code, so what should I learn, what should I lean into, and what happens when things go wrong?"
+pubDate: 2027-01-21
+liveFrom: 2027-01-21
+category: essay
+draft: false
+tags: ["ai", "software-engineering", "platform-engineering", "devops"]
+cover: ./thinking-alongside-an-agent.png
+coverAlt: Notes and an AI coding session open while working through an idea.
+---
+
+Several coworkers have talked about spending their time reviewing code. We wait for AI to write the code, AI writes the tests, wait for CI, deploy, and then verify. Before, it felt like we were doing something active and engaging ... now it can feel like "prompting", waiting and reading. So much reading 😅 ... and then we do it all over again. And we never really get to pause, to think ... because we get a "poke" by a completed task by the AI which we need to read through.
+
+I can't remember when I last wrote code by hand, it feels like a very long time ago. In my last post I wrote about [how I use AI to write this blog](/posts/essay-how-i-work-with-ai/), and it left me with a bigger question. If this is how I work now, what do I need to learn?
+
+![Notes and an AI coding session open while working through an idea.](./thinking-alongside-an-agent.png)
+
+## Is my job changing?
+
+I've been leaning into agentic coding. I tried "vibe coding" a couple of years ago but was never happy with it, I want the agents to follow good practices and build something that can stand the test of time. So I set the framework and the rules, and make sure we have tests, linting and the other good coding practices we have been using for ages. It doesn't just write the code and deploy the result, there is a practice, a method, a process.
+
+Viktor Farcic takes that a lot further in [his video about agentic AI for DevOps, SRE and platform engineers](https://www.youtube.com/watch?v=AP3ZJ1B8Bnk). He thinks we stop being the ones who operate the systems, and start designing the system that does the operating. We set the rules for what agents may do on their own, and we still own the outcome.
+
+In his [talk about DORA and AI adoption](https://www.infoq.com/presentations/dora-ai-adoption-engineering-performance/), Nathen Harvey asks whether it's time for code reviews to go away, and suggests putting that effort into better guardrails and understanding what we're building. If a review is there to share knowledge, I can now ask an agent about the code whenever I need to. But that assumes the code is correct and never has mistakes, and I'm not sure I'm ready to make that assumption 🤔.
+
+But maybe we did migrations one route at a time because a bigger change took so long? If AI lets us rebuild an application in Rust or Go, or make changes that used to take years in days or weeks, why are we still working the way we used to? I don't know when that becomes the right choice ... but I don't want to dismiss it just because the old way feels safer.
+
+## What do I lean into?
+
+Farcic's advice is to go wide, and to earn experience by running real things, watching them break and fixing them. He even mentions a home lab. I like that, because having a constant rubber duck has made it easier to make progress in mine. Before, I might have spent a long time reading docs before making a change, but now I can ask as I go, with some knowledge already in the code, a Markdown file or a skill.
+
+It's also what we practise on our [Game Days](/posts/essay-practising-incidents-together/), where systems actually break and we have to work it out together. I think that kind of experience matters more when an agent can explain almost anything, because I still need to notice when the explanation is wrong.
+
+## What happens when it goes wrong?
+
+I used to look at tests as a guardrail, especially if I'd written one and let AI write the other. But if an agent writes both, and can change the tests, how do I know a passing test still checks what I wanted? When I built [an AI factory in a day](/posts/experiment-ai-factory-in-a-day/) I asked it to make everything green, and it did, dark text on dark green. It was unreadable and the accessibility score was 100.
+
+That was a fake landing page. But Farcic points out that agents tend to run on the same few models, so they can fail in the same way at the same time, and they trust what they read. That's a different thing in a system that people depend on.
+
+AI keeps getting better, and [researchers have found](https://arxiv.org/abs/2511.23455) that the price of reaching a given level of model performance has fallen. But what happens if the AI we rely on becomes too expensive after we've discarded our old ways of working? I don't know if that will happen.
+
+## What do I get to do?
+
+We're moving away from the details and towards the application, the system and the problem we're trying to solve, which might be good ... but I feel like we're losing something along the way, some understanding and love for the code. I miss thinking things through, learning by doing, and getting that "eureka" moment when something clicks.
+
+At the same time, I enjoy how much easier it is to get help and build something useful for other people. I don't know what my role as an engineer will look like in a few years, or if I'll need to do something entirely different, but I want the work to be fun as well as stable and fast. Maybe the parts we enjoy will change too ... we'll see.
+
+## Links
+
+- [Agentic AI for DevOps, SRE, and Platform Engineers Explained](https://www.youtube.com/watch?v=AP3ZJ1B8Bnk), and the [written version](https://devopstoolkit.live/devops/agentic-ai-for-devops-sre-and-platform-engineers-explained)
+- [AI is an Amplifier: Scale High Performance, Not Dysfunction](https://www.infoq.com/presentations/dora-ai-adoption-engineering-performance/)
+- [The Price of Progress: Algorithmic Efficiency and the Falling Cost of AI Inference](https://arxiv.org/abs/2511.23455)
