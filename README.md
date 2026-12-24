@@ -163,11 +163,13 @@ warning; the build and deploy never fail because of it.
    line) — every push gets a fresh URL
 4. Review on any device; iterate by pushing to the branch
 5. Ready? Flip `draft: false`, set `liveFrom: YYYY-MM-DD` to schedule it (leave
-   it out to publish on merge), and merge. A daily build publishes scheduled
-   posts on their date
+   it out to publish on merge), and merge. The first production build
+   once that date arrives publishes it; one runs daily
 
 `npm run schedule` lists what was published since you last ran it and what is
-scheduled next, and flags posts that aren't on `origin/main` yet. It remembers
+scheduled next, read from `origin/main`. Posts that are ready only in your
+checkout are listed separately, since they won't publish until merged. It goes by
+date, so a post due today may still be waiting for the daily build. It remembers
 the last run in a gitignored `.schedule-log.jsonl`; add `-- --no-log` to look
 without updating it.
 

@@ -7,7 +7,7 @@ export interface ScheduleEntry {
   slug: string;
   title: string;
   category: string;
-  /** When it goes live: `liveFrom`, or `pubDate` for a Post without one. */
+  /** When it goes live: `liveFrom` (time included), or the `pubDate` day without one. */
   date: string;
   live: boolean;
 }
@@ -24,7 +24,7 @@ export function scheduleEntry(
     slug,
     title: post.title,
     category: post.category,
-    date: (post.liveFrom ?? post.pubDate.toISOString()).slice(0, 10),
+    date: post.liveFrom ?? post.pubDate.toISOString().slice(0, 10),
     live: liveFromHasPassed(post.liveFrom, now),
   };
 }

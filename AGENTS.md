@@ -33,11 +33,12 @@
 - **Drafts**: `SHOW_DRAFTS` (build-time, `astro:env/server`) is the only draft
   switch. Preview deploys build with it `true`, production with `false`.
 - **Scheduling**: a Post publishes itself when it is on `main` with
-  `draft: false` and its `liveFrom` date has arrived (a daily build picks it
-  up). Without `liveFrom` it goes live on merge. Post frontmatter on `main` is
-  the schedule; the roadmap issue is only the plan. To see what is out and what
-  is next, run `npm run schedule -- --no-log` after a `git fetch`. Leave out
-  `--no-log` only when David asks: a logged run resets his "NEW" marks.
+  `draft: false` and its `liveFrom` has passed; the next production deploy (at
+  least daily) puts it online. Without `liveFrom` it goes live on merge. Post
+  frontmatter on `main` is the schedule; the roadmap issue is only the plan. To
+  see what is out and what is next, run `npm run schedule -- --no-log`. Leave out `--no-log` only when
+  David asks: a logged run resets his "NEW" marks. It goes by date; to confirm
+  a Post is online, check that production serves the article, not the Teaser.
 - **Post-push checks**: use judgment. Monitor GitHub Actions jobs/workflows when
   the change's risk or scope makes remote CI meaningful, or the task asks for
   it; a routine prose/docs edit does not require monitoring after appropriate

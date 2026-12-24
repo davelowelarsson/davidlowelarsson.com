@@ -43,7 +43,8 @@ that completes.
 Locator that survives renumbering: **the open issue labelled `content` whose
 title starts `Content roadmap — cycle`.**
 
-For what is actually published and scheduled, run `npm run schedule`. Post
+For what is due and what is scheduled, run `npm run schedule` (agents: add
+`-- --no-log`). Post
 frontmatter on `main` is the schedule; the tracker is the plan.
 
 ## Editorial principles
