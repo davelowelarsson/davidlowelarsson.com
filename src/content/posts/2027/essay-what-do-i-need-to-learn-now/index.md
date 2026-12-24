@@ -22,7 +22,7 @@ I've been leaning into agentic coding. I tried "vibe coding" a couple of years a
 
 Viktor Farcic takes that a lot further in [his video about agentic AI for DevOps, SRE and platform engineers](https://www.youtube.com/watch?v=AP3ZJ1B8Bnk). He thinks we stop being the ones who operate the systems, and start designing the system that does the operating. We set the rules for what agents may do on their own, and we still own the outcome.
 
-In his [talk about DORA and AI adoption](https://www.infoq.com/presentations/dora-ai-adoption-engineering-performance/), Nathen Harvey asks whether it's time for code reviews to go away, and suggests putting that effort into better guardrails and understanding what we're building. If a review is there to share knowledge, I can now ask an agent about the code whenever I need to. But that assumes the code is correct and never has mistakes, and I'm not sure I'm ready to make that assumption 🤔.
+Nathen Harvey looks at it from another direction. In his [talk about DORA and AI adoption](https://www.infoq.com/presentations/dora-ai-adoption-engineering-performance/) he asks whether it's time for code reviews to go away, and suggests putting that effort into better guardrails and understanding what we're building. If a review is there to share knowledge, I can now ask an agent about the code whenever I need to. But that assumes the code is correct and never has mistakes, and I'm not sure I'm ready to make that assumption 🤔.
 
 ## When a change gets cheap
 
@@ -30,19 +30,21 @@ A big migration used to take months. We did it one small piece at a time, partly
 
 Uncle Bob has a nice picture of this in [a talk with Matt Pocock](https://www.youtube.com/watch?v=zcLPGC-tvgk&t=2400s). If every change to a house cost one dollar, why would you pay an architect for the perfect plan? You would just build it, walk around in it and move the stairs if they're in the wrong place.
 
-So much of how we work, agile, DevOps, the whole process, is there because building something took a lot of time and effort, while stakeholders and users kept expecting something new. If something that took six months now takes two weeks, that turns the world of coding upside down. But Matt also points out that the planning and the review still take the same time, and we can still build the wrong thing ... so maybe that's where the work is now.
+So much of how we work, agile, DevOps, the whole process, is there because building something took a lot of time and effort. The world changed around us while we were building, and stakeholders and users kept expecting something new. If something that took six months now takes two weeks (or two days), that turns the world of coding upside down. But Matt also points out that the planning and the review still take the same time, and we can still build the wrong thing ... so maybe that's where the work is now.
 
-In [Who owns the code AI writes?](/posts/essay-ai-code-ownership/) I wrote about a big refactor that worked, but we decided not to merge it because no one in the team could really understand all of it. I still think that was right at the time. But the landscape is changing so fast, and my trust in AI is rising with it, so a bigger and more complicated change might be more viable now than it was then.
+Just last summer I wrote [Who owns the code AI writes?](/posts/essay-ai-code-ownership/), about an experiment I did in the spring. It was a big refactor that worked, but we decided not to merge it because no one in the team could really understand all of it. I still think that was right at the time. But the landscape is changing so fast, and my trust in AI is rising with it, so a bigger and more complicated change might be more viable now than it was then.
 
 ## What do I lean into?
 
 Farcic's advice is to go wide, and to earn experience by running real things, watching them break and fixing them. He even mentions a home lab. I like that, because having a constant rubber duck has made it easier to make progress in mine. Before, I might have spent a long time reading docs before making a change, but now I can ask as I go, with some knowledge already in the code, a Markdown file or a skill.
 
-It's also what we practise on our [Game Days](/posts/essay-practising-incidents-together/), where systems actually break and we have to work it out together. I think that kind of experience matters more when an agent can explain almost anything, because I still need to notice when the explanation is wrong.
+It's also what we practise on our [Game Days](/posts/essay-practising-incidents-together/), where systems actually break and we have to work it out together. An agent can explain almost anything, but we still need the experience and knowledge to "smell" when something seems wrong.
 
 ## What happens when it goes wrong?
 
-I used to look at tests as a guardrail, especially if I'd written one and let AI write the other. But if an agent writes both, and can change the tests, how do I know a passing test still checks what I wanted? When I built [an AI factory in a day](/posts/experiment-ai-factory-in-a-day/) I asked it to make everything green, and it did, dark text on dark green. It was unreadable and the accessibility score was 100, because the check only looked at one pair of colours.
+Tests were our guardrails before. They allowed several developers to "run" in the same codebase, and they caught something when we missed it. But if an agent writes both the code and the tests, and can change them, how do I know a passing test still checks what I wanted?
+
+When I built [an AI factory in a day](/posts/experiment-ai-factory-in-a-day/) I asked it to make everything green, and it did, dark text on dark green. It was unreadable and the accessibility score was 100, because the check only looked at one pair of colours.
 
 That was a fake landing page. But Farcic points out that agents tend to run on the same few models, so they can fail in the same way at the same time, and they trust what they read. That's a different thing in a system that people depend on.
 
@@ -50,9 +52,11 @@ AI keeps getting better, and [researchers have found](https://arxiv.org/abs/2511
 
 ## What do I get to do?
 
-We're moving away from the details and towards the application, the system and the problem we're trying to solve, which might be good ... but I feel like we're losing something along the way, some understanding and love for the code. I miss thinking things through, learning by doing, and getting that "eureka" moment when something clicks.
+I think we need to lift our perspective and look at the whole picture, a bit like Viktor talks about in his video. When the agents handle the details we need to zoom out, look at bigger pieces of the puzzle and understand more parts of the system.
 
-At the same time, I enjoy how much easier it is to get help and build something useful for other people. I don't know what my role as an engineer will look like in a few years, or if I'll need to do something entirely different, but I want the work to be fun as well as stable and fast. Maybe the parts we enjoy will change too ... we'll see.
+That might be good ... but I feel like we're losing something along the way, some understanding and love for the code. I miss thinking things through, learning by doing, and getting that "eureka" moment when something clicks.
+
+At the same time, I enjoy how much easier it is to get help and build something useful for other people, and deliver value to our users faster than ever before. I don't know what my role as an engineer (or as a manager or tech lead) will look like in a few years, or if I'll need to do something entirely different, but I want the work to be fun as well as stable and fast. Maybe the parts we enjoy will change too ... we'll see.
 
 ## Links
 
