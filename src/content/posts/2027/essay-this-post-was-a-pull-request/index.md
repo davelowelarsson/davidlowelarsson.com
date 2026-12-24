@@ -38,7 +38,7 @@ I still have to decide though. I wrote about [who owns the code AI writes](/post
 
 ## What does it cost me?
 
-I might not work on my own writing as much. Struggling over a text can offer new insights and entice new ideas and thoughts, and I might be missing some of that now. They still come though, I still think and wonder.
+I might not work on my own writing as much. Struggling over a text can offer new insights and entice new ideas and thoughts, and I might be missing some of that now.
 
 But I also get something finished and published, which was always an issue before. Self-doubt and "is it good enough?" always entered my mind. This feels like a lower bar, if it's not good enough I can always rework it or follow it up with the next one ... it just feels easier, and I actually get things done 😁.
 
