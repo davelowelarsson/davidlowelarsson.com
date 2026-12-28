@@ -15,7 +15,7 @@ We were driving from Stockholm to Gothenburg and listening to [Alex & Sigges pod
 
 It isn't completely made up either. In November [Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann hypothesis](https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/) that was made together with Claude. The first version was [17 million lines](https://arxiv.org/abs/2611.38669). A computer has checked it, but Andrew Sutherland at MIT says "there is much work to be done to understand the mathematical details of the proof".
 
-I can't do much about the Riemann hypothesis. But it got me thinking about what we build at work, and if anyone will need it.
+I can't boast or say that I understand the Riemann hypothesis. But it has to do with prime numbers, and they are an integral part of some of our encryption, so I use them every day without really understanding how they work ... a bit like the cow 😅. It got me thinking about what we build at work, and if anyone will need it.
 
 ## TL;DR
 
@@ -41,7 +41,9 @@ No one designed those flashcards for a whole class, they were made for her when 
 
 The future seems very interesting. In Sweden teachers already write [individual development plans](https://www.skolverket.se/styrning-och-ansvar/regler-och-ansvar/ansvar-i-skolfragor/utvecklingssamtal-och-skriftlig-individuell-utvecklingsplan-iup) for the students who don't get grades yet, but I don't think it's really happening for real. With almost 30 students in a classroom it's not grounded in reality that one teacher should help every student at exactly their level.
 
-If a student has dyslexia, or needs help more than usual, I think it's usually forgotten, and the student doesn't really have the energy to remind the teacher each time. The same thing happens with students that learn really fast and want more challenging material. The teacher's focus is to get everyone to clear the class, so they can't focus specifically on the one who excels. With personal and individual help from an agent, most of that might disappear 🤔.
+Let's say there's a boy in that class who has dyslexia. He needs a bit more help than usual, but the teacher has almost 30 students to think about and forgets it, and he doesn't really have the energy to remind them each time. In the same class there's a girl who learns really fast and wants more challenging material. But the teacher's focus is to get everyone to clear the class, so there's no time to focus specifically on her.
+
+I made those two up, but I think most classrooms have someone like them. With personal and individual help from an agent, most of that might disappear 🤔.
 
 ## The same truth
 
