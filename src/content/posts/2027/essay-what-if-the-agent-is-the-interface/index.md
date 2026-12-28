@@ -5,13 +5,13 @@ pubDate: 2027-02-18
 category: essay
 draft: true
 tags: ["ai", "learning", "accessibility", "software-engineering"]
+cover: ./cow-and-the-stock-chart.jpg
+coverAlt: A cow wearing glasses in a field, looking closely at a stock market chart on an easel.
 ---
 
 We were driving from Stockholm to Gothenburg and listening to [Alex & Sigges podcast](https://podcasts.apple.com/se/podcast/762-nils-ferlins-extra-%C3%A4gg/id534137041?i=1000809258844), episode 762. They were talking about AI taking over more and more of what people do, even mathematics, and then they got to the cows and the chickens. The financial system affects their whole lives, but a cow has no idea that there is such a thing. So what if that's us in ten years, living in a world run by something we can't fathom 🤔
 
-<!-- IMAGE SLOT 1 (cover candidate)
-Concept: a cow in a field looking at a big stock chart, or a photo from the drive if there is one.
-Alt: "A cow in a field looking up at a stock market chart." -->
+![A cow wearing glasses in a field, looking closely at a stock market chart on an easel.](./cow-and-the-stock-chart.jpg)
 
 It isn't completely made up either. In November [Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann hypothesis](https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/) that was made together with Claude. The first version was [17 million lines](https://arxiv.org/abs/2611.38669). A computer has checked it, but Andrew Sutherland at MIT says "there is much work to be done to understand the mathematical details of the proof".
 
@@ -35,9 +35,7 @@ But an agent could probably solve most of this by itself. And if it can make som
 
 My oldest daughter uses agents to learn from her book. She asks for pedagogical explanations, and for flashcards and quizzes, and it's actually VERY useful.
 
-<!-- IMAGE SLOT 2
-Concept: the school book next to a laptop or phone with flashcards on the screen. No face, name or school visible.
-Alt: "A school book open next to a screen with flashcards made from the same book." -->
+![An open school book with highlighted text and sticky notes, next to flashcards on a wooden table.](./school-book-and-flashcards.jpg)
 
 No one designed those flashcards for a whole class, they were made for her when she asked for them. It's a lot like Farcic's throwaway dashboard, but for homework.
 
