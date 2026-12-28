@@ -39,7 +39,7 @@ Alt: "A school book open next to a screen with flashcards made from the same boo
 
 No one designed those flashcards for a whole class, they were made for her when she asked for them. It's a lot like Farcic's throwaway dashboard, but for homework.
 
-I'm not especially worried about this, I think it's a very interesting future. A student could get help with exactly what they need, in a way that works for them, and be challenged at their own pace and their own level. That's really hard to do with one web page that has to work for everyone.
+The future seems very interesting. The Swedish school system has been talking about individual development plans for each student, but with almost 30 students in a classroom it's not really grounded in reality that one teacher should challenge every student at exactly their level, and be able to follow that up. With AI it might actually be possible 🤔.
 
 But there is still a book. Someone wrote it, and the agent had something to start from.
 
