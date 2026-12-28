@@ -2,7 +2,7 @@
 title: "And almost nothing happened"
 description: "How we moved our Kubernetes traffic from nginx to the Gateway API, one step at a time, until the big switchover was wonderfully boring."
 pubDate: 2027-02-04
-category: experiment
+category: essay
 draft: true
 tags: ["kubernetes", "gateway-api", "nginx", "devops", "testing"]
 cover: ./the-big-x.png
@@ -29,7 +29,7 @@ It also turned out that a few of our more advanced cases needed something more t
 
 Then we moved one application at a time. We have internal paths and external paths, so we could switch the internal ones first. Everyone working at the company tested the new gateway for us, while our users stayed on the path that was already proven.
 
-![Illustration of a ladder with five steps, from the bottom: compare both paths, one application at a time, colleagues go first, keep both running, switch the users.](./ladder-of-trust.svg)
+![Illustration of five steps going up: compare both paths, one application at a time, colleagues go first, keep both running, switch the users.](./steps-of-trust.svg)
 
 We also learned to be suspicious of green checks. When we release a new version we run a load test against it, and automatic checks look at the metrics to decide if it's healthy. Because the internal paths had moved we could point those checks at the new gateway early, and then we saw that they were way too accepting. A version could go green even if it had no traffic at all 😱. Now that's marked as inconclusive, so we get a flag that says ... we expected a load test here, but it looks like nothing came through.
 

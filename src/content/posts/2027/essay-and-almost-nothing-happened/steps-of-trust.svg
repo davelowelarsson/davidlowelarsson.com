@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" role="img" aria-labelledby="t d">
+  <title id="t">The steps of trust</title>
+  <desc id="d">Five steps going up from left to right: compare both paths, one application at a time, colleagues go first, keep both running, switch the users.</desc>
+  <style>
+    .bg { fill: #f7f5ef; } .ink { fill: #22252a; } .num { fill: #226f9d; }
+    .stair { fill: #dce8ef; } .edge { stroke: #226f9d; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1b1d20; } .ink { fill: #f1f1ed; } .num { fill: #8cc4e6; }
+      .stair { fill: #263a47; } .edge { stroke: #67acd4; }
+    }
+  </style>
+  <rect class="bg" width="640" height="470" rx="8" />
+  <path class="stair" d="M24 446V372H142V306H261V240H379V174H498V108H616V446Z" />
+  <path class="edge" d="M24 372H142V306H261V240H379V174H498V108H616" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <text class="ink" x="83" y="333" font-size="20">Compare</text>
+    <text class="ink" x="83" y="356" font-size="20">both paths</text>
+    <text class="num" x="83" y="414" font-size="28" font-weight="650">1</text>
+    <text class="ink" x="202" y="244" font-size="20">One</text>
+    <text class="ink" x="202" y="267" font-size="20">application</text>
+    <text class="ink" x="202" y="290" font-size="20">at a time</text>
+    <text class="num" x="202" y="348" font-size="28" font-weight="650">2</text>
+    <text class="ink" x="320" y="201" font-size="20">Colleagues</text>
+    <text class="ink" x="320" y="224" font-size="20">go first</text>
+    <text class="num" x="320" y="282" font-size="28" font-weight="650">3</text>
+    <text class="ink" x="438" y="135" font-size="20">Keep both</text>
+    <text class="ink" x="438" y="158" font-size="20">running</text>
+    <text class="num" x="438" y="216" font-size="28" font-weight="650">4</text>
+    <text class="ink" x="557" y="69" font-size="20">Switch</text>
+    <text class="ink" x="557" y="92" font-size="20">the users</text>
+    <text class="num" x="557" y="150" font-size="28" font-weight="650">5</text>
+  </g>
+</svg>
