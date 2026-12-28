@@ -7,7 +7,7 @@ draft: true
 tags: ["ai", "learning", "accessibility", "software-engineering"]
 ---
 
-We were driving from Stockholm to Gothenburg and listening to [Alex & Sigges podcast](https://share.google/2d9SpnOH7qrWhijlq), episode 762. They were talking about AI taking over more and more of what people do, even mathematics, and then they got to the cows and the chickens. The financial system affects their whole lives, but a cow has no idea that there is such a thing. So what if that's us in ten years, living in a world run by something we can't fathom 🤔
+We were driving from Stockholm to Gothenburg and listening to [Alex & Sigges podcast](https://podcasts.apple.com/se/podcast/762-nils-ferlins-extra-%C3%A4gg/id534137041?i=1000809258844), episode 762. They were talking about AI taking over more and more of what people do, even mathematics, and then they got to the cows and the chickens. The financial system affects their whole lives, but a cow has no idea that there is such a thing. So what if that's us in ten years, living in a world run by something we can't fathom 🤔
 
 <!-- IMAGE SLOT 1 (cover candidate)
 Concept: a cow in a field looking at a big stock chart, or a photo from the drive if there is one.
@@ -43,7 +43,7 @@ No one designed those flashcards for a whole class, they were made for her when 
 
 The future seems very interesting. In Sweden teachers already write [individual development plans](https://www.skolverket.se/styrning-och-ansvar/regler-och-ansvar/ansvar-i-skolfragor/utvecklingssamtal-och-skriftlig-individuell-utvecklingsplan-iup) for the students who don't get grades yet, but I don't think it's really happening for real. With almost 30 students in a classroom it's not grounded in reality that one teacher should help every student at exactly their level.
 
-If a student has dyslexia, or needs help more than usual, it's usually forgotten, and the student doesn't really have the energy to remind the teacher each time. The same thing happens with students that learn really fast and want more challenging material. The teacher's focus is to get everyone to clear the class, so they can't focus specifically on the one who excels. With personal and individual help from an agent, most of that might disappear 🤔.
+If a student has dyslexia, or needs help more than usual, I think it's usually forgotten, and the student doesn't really have the energy to remind the teacher each time. The same thing happens with students that learn really fast and want more challenging material. The teacher's focus is to get everyone to clear the class, so they can't focus specifically on the one who excels. With personal and individual help from an agent, most of that might disappear 🤔.
 
 ## The same truth
 
@@ -69,6 +69,6 @@ We're walking on a very interesting path now, and if we can follow along then ma
 
 ## Links
 
-- [Alex & Sigges podcast, 762. Nils Ferlins extra ägg](https://share.google/2d9SpnOH7qrWhijlq) (in Swedish)
+- [Alex & Sigges podcast, 762. Nils Ferlins extra ägg](https://podcasts.apple.com/se/podcast/762-nils-ferlins-extra-%C3%A4gg/id534137041?i=1000809258844) (in Swedish)
 - [Agentic AI for DevOps, SRE, and Platform Engineers Explained](https://devopstoolkit.live/devops/agentic-ai-for-devops-sre-and-platform-engineers-explained)
 - [Anthropic mathematician proves Riemann hypothesis](https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/)
