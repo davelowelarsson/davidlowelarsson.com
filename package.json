@@ -27,7 +27,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.3",
     "markdown-it": "^15.2.1",
-    "mermaid": "^12.4.0",
+    "mermaid": "^13.0.0",
     "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
