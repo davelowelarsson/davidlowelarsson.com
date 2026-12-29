@@ -2,8 +2,9 @@
 title: "And almost nothing happened"
 description: "How we moved our Kubernetes traffic from nginx to the Gateway API, one step at a time, until the big switchover was wonderfully boring."
 pubDate: 2027-02-04
+liveFrom: 2027-02-04
 category: essay
-draft: true
+draft: false
 tags: ["kubernetes", "gateway-api", "nginx", "devops", "testing"]
 cover: ./the-big-x.png
 coverAlt: Illustration of two lines crossing in a big X, nginx traffic going down and Gateway API traffic going up.
@@ -39,7 +40,7 @@ Probably. We could have finished this before summer if we had just pushed throug
 
 But the slow way gave us something too. While we were moving, everything else was changing around it, with new versions of the applications going out all the time. So the new path didn't just work on the day we tested it, it kept working in the long haul. I'd like to say that was the plan, but part of it was just us being busy.
 
-I wrote in [my last post](/posts/essay-what-do-i-need-to-learn-now/) that an agent can probably do a lot of the work in a big migration in a day or two. I still think so, the tool itself took about two days to build. But trust is more like a ladder, it takes time, and I don't know how many of the steps we can skip just because the change got cheaper.
+In January I wrote in [another post](/posts/essay-what-do-i-need-to-learn-now/) that an agent can probably do a lot of the work in a big migration in a day or two. I still think so, the tool itself took about two days to build. But trust is more like a ladder, it takes time, and I don't know how many of the steps we can skip just because the change got cheaper.
 
 Next time I'd like to climb a bit faster, and remember the webhooks ... we'll see.
 
