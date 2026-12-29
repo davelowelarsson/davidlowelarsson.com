@@ -409,8 +409,10 @@ test('a theme change while diagrams are still being drawn reaches all of them', 
   const released = new Promise<void>((resolve) => {
     release = resolve;
   });
+  let held = false;
   // Holds back the sequence renderer, so the first pass cannot finish.
   await interceptScripts(page, 'autonumber', async (route) => {
+    held = true;
     await released;
     await route.continue();
   });
@@ -418,6 +420,7 @@ test('a theme change while diagrams are still being drawn reaches all of them', 
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(MERMAID_POST_PATH);
   await expect(page.locator('.mermaid-diagram svg').first()).toBeVisible();
+  await expect.poll(() => held, { message: 'nothing was held back' }).toBe(true);
   await page.locator('[data-theme-set="dark"]').click();
   release();
 
