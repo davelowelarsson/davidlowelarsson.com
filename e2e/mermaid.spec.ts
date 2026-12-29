@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page, type Response, test } from '@playwright/test';
+import { expect, type Locator, type Page, type Response, type Route, test } from '@playwright/test';
 import { LEGIBILITY_FLOOR_PX as FLOOR_PX } from '../src/lib/legibility';
 import { KITCHEN_SINK, KITCHEN_SINK_MARKDOWN } from './fixtures';
 
@@ -393,6 +393,61 @@ test('the theme control re-themes the diagram without a reload', async ({ page }
   ).toBe(true);
 });
 
+/** Calls `handle` for the scripts that contain `marker`, and lets the rest through. */
+async function interceptScripts(page: Page, marker: string, handle: (route: Route) => unknown) {
+  await page.route('**/*.js', async (route) => {
+    const response = await route.fetch();
+    if ((await response.text()).includes(marker)) await handle(route);
+    else await route.fulfill({ response });
+  });
+}
+
+test('a theme change while diagrams are still being drawn reaches all of them', async ({
+  page,
+}) => {
+  let release = () => {};
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  // Holds back the sequence renderer, so the first pass cannot finish.
+  await interceptScripts(page, 'autonumber', async (route) => {
+    await released;
+    await route.continue();
+  });
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(MERMAID_POST_PATH);
+  await expect(page.locator('.mermaid-diagram svg').first()).toBeVisible();
+  await page.locator('[data-theme-set="dark"]').click();
+  release();
+
+  const { ink } = await tokens(page);
+  await expect(diagramContaining(page, 'Opens the fixture').locator('svg')).toBeVisible();
+  await expect
+    .poll(() =>
+      page.locator('.mermaid-diagram svg').evaluateAll((all) =>
+        all.map((svg) => {
+          const { color } = getComputedStyle(svg.querySelector('.html-label') ?? svg);
+          // Contrast text computes to `color(srgb 0-1 …)`, the rest to `rgb(0-255 …)`.
+          const scale = color.startsWith('color(') ? 255 : 1;
+          const channels = color.match(/[\d.]+/g) ?? [];
+          return `rgb(${channels.map((channel) => Math.round(Number(channel) * scale)).join(', ')})`;
+        }),
+      ),
+    )
+    .toEqual([ink, ink, ink]);
+});
+
+test('a diagram that cannot be drawn keeps its source and does not stop the next', async ({
+  page,
+}) => {
+  await interceptScripts(page, 'flowchart-link', (route) => route.abort());
+  await page.goto(MERMAID_POST_PATH);
+
+  await expect(diagramContaining(page, 'Opens the fixture').locator('svg')).toBeVisible();
+  await expect(page.locator('code.language-mermaid').first()).toContainText(SIMPLE_LABEL);
+});
+
 test('the legibility floor still holds after a re-theme', async ({ page }) => {
   // Re-theming re-renders, which throws away the sizing the floor applied. If
   // the floor were not re-applied, a diagram would silently revert to
@@ -405,8 +460,11 @@ test('the legibility floor still holds after a re-theme', async ({ page }) => {
   await expect(complex.locator('svg')).toBeVisible();
   const scroll = complex.locator('.mermaid-diagram__scroll');
   expect(await scrollsSideways(scroll)).toBe(true);
+  const firstDrawing = (await complex.locator('svg').getAttribute('id')) ?? '';
 
   await page.locator('[data-theme-set="dark"]').click();
+  // Wait for the replacement, or everything below measures the old drawing.
+  await expect(complex.locator('svg')).not.toHaveAttribute('id', firstDrawing);
   await expect
     .poll(() => scrollsSideways(scroll), {
       message: 'the diagram lost its floor sizing when the theme changed',
@@ -424,9 +482,9 @@ test('a page without a mermaid block never fetches the mermaid library', async (
   // The Mermaid.astro wrapper script itself ships on every page (same as
   // Lightbox): it's the tiny, dependency-free querySelector check. What must
   // NOT happen off a mermaid page is the dynamic import reaching the library.
-  // Found by an attribute the library writes, not by chunk name: the names
+  // Found by strings the library and its label plugin write, not by chunk name: the names
   // belong to the bundler and changed with Mermaid 13.
-  const libraryScripts = async (path: string) => {
+  const loadedScripts = async (path: string) => {
     const bodies: Promise<string>[] = [];
     const collect = (response: Response) => {
       if (response.ok() && response.request().resourceType() === 'script') {
@@ -438,10 +496,14 @@ test('a page without a mermaid block never fetches the mermaid library', async (
     // Give any stray dynamic import a moment to fire before asserting absence.
     await page.waitForLoadState('networkidle');
     page.off('response', collect);
-    return (await Promise.all(bodies)).filter((body) => body.includes('data-mermaid-version'));
+    return (await Promise.all(bodies)).join('\n');
   };
 
-  expect(await libraryScripts('/posts/')).toHaveLength(0);
-  // The control: the same check does see the library where there is a diagram.
-  expect((await libraryScripts(MERMAID_POST_PATH)).length).toBeGreaterThan(0);
+  const without = await loadedScripts('/posts/');
+  const withDiagram = await loadedScripts(MERMAID_POST_PATH);
+  for (const marker of ['data-mermaid-version', 'mermaid-html-label']) {
+    expect(without).not.toContain(marker);
+    // The control: the same check does see it where there is a diagram.
+    expect(withDiagram).toContain(marker);
+  }
 });

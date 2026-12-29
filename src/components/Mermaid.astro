@@ -191,7 +191,13 @@
     });
     for (const diagram of diagrams) {
       if (current !== pass) return;
-      await draw(diagram, current);
+      try {
+        await draw(diagram, current);
+      } catch (error) {
+        // One diagram that fails must not take the ones after it down too. Its
+        // source, or its previous drawing, is still on the page.
+        console.error('Could not draw a diagram', error);
+      }
     }
   }
 
@@ -225,6 +231,8 @@
       scroll.className = 'mermaid-diagram__scroll';
       figure.append(scroll);
       pre.replaceWith(figure);
+      // The source stays readable until the drawing replaces it.
+      scroll.append(pre);
 
       // The SOURCE is kept, not just the rendered SVG. Re-theming means
       // re-rendering, and the markup it came from is gone from the page by now.
