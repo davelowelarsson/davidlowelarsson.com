@@ -14,7 +14,7 @@ We were driving from Stockholm to Gothenburg and listening to [Alex & Sigges pod
 
 ![A cow wearing glasses in a field, looking closely at a stock market chart on an easel.](./cow-and-the-stock-chart.jpg)
 
-It isn't completely made up either. In November [Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann hypothesis](https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/) that was made together with Claude. The first version was [17 million lines](https://arxiv.org/abs/2611.38669). A computer has checked it, but Andrew Sutherland at MIT says "there is much work to be done to understand the mathematical details of the proof".
+It isn't completely made up either. In November [Levent Alpöge, a mathematician at Anthropic, released a proof of the Riemann hypothesis](https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/) that was made together with Claude. The first version was [17 million lines](https://arxiv.org/abs/2611.38669). A computer has checked it and other researchers have verified it, but Andrew Sutherland at MIT says "there is much work to be done to understand the mathematical details of the proof".
 
 I can't boast or say that I understand the Riemann hypothesis. But it has to do with prime numbers, and they are an integral part of some of our encryption, so I use them every day without really understanding how they work ... a bit like the cow 😅. It got me thinking about what we build at work, and if anyone will need it.
 
@@ -32,9 +32,7 @@ He's talking about platforms and incidents, but I keep moving it over to what we
 
 But an agent could probably solve most of this by itself. And if it can make something super specialised for just one person ... then do we really need to build our "general, for everyone" solutions? 🫠
 
-## She already does it
-
-My oldest daughter uses agents to learn from her book. She asks for pedagogical explanations, and for flashcards and quizzes, and it's actually VERY useful.
+My oldest daughter already uses agents to learn from her book. She asks for pedagogical explanations, and for flashcards and quizzes, and it's actually VERY useful.
 
 ![An open school book with highlighted text and sticky notes, next to flashcards on a wooden table.](./school-book-and-flashcards.jpg)
 
