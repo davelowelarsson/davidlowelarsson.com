@@ -2,8 +2,9 @@
 title: "/goal stops when it's getting nowhere"
 description: "I had a /goal waiting for a service that was offline, and instead of going on forever Claude Code paused and handed it back to me."
 pubDate: 2027-01-14
+liveFrom: 2027-01-14
 category: til
-draft: true
+draft: false
 tags: ["ai", "claude-code", "agents", "developer-experience"]
 ---
 
