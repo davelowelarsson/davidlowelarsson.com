@@ -2,8 +2,9 @@
 title: "Talking to Claude Code, and it talks back"
 description: "A coworker told me about voice conversations in Claude Code. It's a nice way to bounce ideas from home, but it isn't in the terminal yet."
 pubDate: 2027-01-28
+liveFrom: 2027-01-28
 category: til
-draft: true
+draft: false
 tags: ["ai", "claude-code", "voice", "developer-experience"]
 ---
 
