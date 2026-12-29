@@ -1,7 +1,9 @@
 # 0008 — Hold a transitive `undici` forward with an npm override
 
 Date: 2026-08-06
-Status: accepted
+Status: superseded 2026-12-29. `miniflare` now depends on a patched `undici`, so
+the override, its test and `src/lib/version-floor.ts` were deleted, as planned
+under Consequences.
 
 ## Context
 

@@ -7,6 +7,12 @@
 - If e2e says `Executable doesn't exist`, run `npx playwright install chromium`.
 - Versions live in `package.json` and `.node-version`. Read them there, and
   don't repeat them in docs.
+- Avoid `overrides` in `package.json`: they are the last resort for a
+  vulnerable transitive dependency. First update the parent, then try a
+  lockfile-only update, then check whether the vulnerable code runs here at all
+  and whether upstream has a fix on the way. If nothing else works, ask David,
+  scope the override to one parent, and note when it can be deleted. Delete it
+  once the tree resolves safely without it.
 - Dev server: `npx astro dev --background`, then `npx astro dev stop`,
   `status` or `logs`.
 - Check the [Astro docs](https://docs.astro.build) for the installed version
