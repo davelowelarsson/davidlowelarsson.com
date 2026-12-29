@@ -42,6 +42,8 @@
   const diagrams: Diagram[] = [];
   let mermaid: typeof import('mermaid').default | null = null;
   let nextId = 0;
+  /** Counts theme passes, so a drawing from an older one can be dropped. */
+  let pass = 0;
 
   /**
    * A design token resolved to a real colour.
@@ -75,7 +77,6 @@
     const ink = resolveToken(probe, '--ink');
     const muted = resolveToken(probe, '--muted');
     const chip = resolveToken(probe, '--chip');
-    const hairline = resolveToken(probe, '--hairline');
     probe.remove();
 
     return {
@@ -87,8 +88,9 @@
       tertiaryColor: bg,
       mainBkg: chip,
       clusterBkg: bg,
-      clusterBorder: hairline,
+      clusterBorder: muted,
       primaryTextColor: ink,
+      nodeTextColor: ink,
       textColor: ink,
       titleColor: ink,
       primaryBorderColor: muted,
@@ -104,11 +106,11 @@
 
   /** The label size a diagram is drawn with, in its own units. */
   function baseLabelPx(svg: SVGSVGElement): number {
-    // Mermaid renders labels as HTML inside <foreignObject> by default, and
-    // falls back to <text> when htmlLabels is off. Either way the computed
+    // The plugin renders most labels as HTML inside <foreignObject>, and the
+    // library draws the rest as <text>. Either way the computed
     // font-size is in user units — the viewBox scaling happens at paint, so it
     // does not move — which is exactly the number the floor is expressed in.
-    const label = svg.querySelector<Element>('.nodeLabel, .edgeLabel, text');
+    const label = svg.querySelector<Element>('.html-label, text');
     if (!label) return Number.NaN;
     return Number.parseFloat(getComputedStyle(label).fontSize);
   }
@@ -150,9 +152,10 @@
   }
 
   /** Draw (or re-draw) one diagram on the current ground. */
-  async function draw({ figure, scroll, source }: Diagram) {
+  async function draw({ figure, scroll, source }: Diagram, current: number) {
     if (!mermaid) return;
     const { svg, bindFunctions } = await mermaid.render(`mermaid-${nextId++}`, source);
+    if (current !== pass) return;
     scroll.innerHTML = svg;
     bindFunctions?.(scroll);
     // The floor is measured from the RENDERED diagram, so it has to be applied
@@ -165,6 +168,7 @@
   /** Re-initialise on the current ground and re-draw everything. */
   async function retheme() {
     if (!mermaid || diagrams.length === 0) return;
+    const current = ++pass;
     mermaid.initialize({
       startOnLoad: false,
       // `base` is the theme intended to be driven by themeVariables; `dark` and
@@ -181,15 +185,30 @@
       // keeping it would have been a knob that looked load-bearing and was not.
       theme: 'base',
       themeVariables: themeVariables(),
+      // Tighter than the defaults, which push a long left-to-right flowchart
+      // past the column and make it scroll on a desktop.
+      flowchart: { padding: 8, rankSpacing: 36 },
     });
-    for (const diagram of diagrams) await draw(diagram);
+    for (const diagram of diagrams) {
+      if (current !== pass) return;
+      await draw(diagram, current);
+    }
   }
 
   async function renderMermaid() {
     const blocks = document.querySelectorAll<HTMLElement>('pre > code.language-mermaid');
     if (blocks.length === 0) return;
 
-    mermaid = (await import('mermaid')).default;
+    const [{ default: library }, { htmlLabels }] = await Promise.all([
+      import('mermaid'),
+      import('@mermaid-js/plugin-html-labels'),
+    ]);
+    // Mermaid 13 draws labels as SVG text, which runs the words of a wrapped
+    // label together for search, copy and screen readers. The plugin keeps them
+    // as HTML. It mounts them in `bindFunctions`, so draw() must call that
+    // before the floor is measured.
+    await library.registerPlugins([htmlLabels]);
+    mermaid = library;
 
     for (const block of blocks) {
       const pre = block.parentElement;
@@ -219,18 +238,19 @@
       }
     }
 
-    await retheme();
-
     // Both signals, because either can change the ground:
     //   - the reader uses the theme control  -> data-theme is set or removed
     //   - the reader is on `system` and the OS flips -> the media query changes
     // Registered here, after a block was found, so a page without a diagram
-    // still adds nothing and still never reaches the import above.
+    // still adds nothing and still never reaches the import above. Registered
+    // BEFORE the first pass, or a change made while it draws would be lost.
     new MutationObserver(retheme).observe(document.documentElement, {
       attributes: true,
       attributeFilter: [THEME_ATTRIBUTE],
     });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+
+    await retheme();
   }
 
   renderMermaid();

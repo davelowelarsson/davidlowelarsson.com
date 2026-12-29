@@ -413,6 +413,16 @@ flowchart LR
   floor --> reader[The reader gets a diagram they can actually read]
 ```
 
+A sequence diagram writes its labels differently from a flowchart, so the floor has to find those too:
+
+```mermaid
+sequenceDiagram
+  participant reader as Reader
+  participant page as Page
+  reader->>page: Opens the fixture
+  page-->>reader: Draws the diagram
+```
+
 ## Plain Markdown images inside .mdx
 
 A raster, referenced with plain Markdown syntax rather than a component:

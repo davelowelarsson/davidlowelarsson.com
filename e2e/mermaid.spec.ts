@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, type Response, test } from '@playwright/test';
 import { LEGIBILITY_FLOOR_PX as FLOOR_PX } from '../src/lib/legibility';
 import { KITCHEN_SINK, KITCHEN_SINK_MARKDOWN } from './fixtures';
 
@@ -142,6 +142,18 @@ test('a simple diagram fits without scrolling on a phone', async ({ page }) => {
   // region — there would be nothing to reach.
   await expect(scroll).not.toHaveAttribute('tabindex', '0');
   await expect(scroll).not.toHaveAttribute('role', 'region');
+});
+
+test('a sequence diagram is not stretched past its own size', async ({ page }) => {
+  // Its labels carry other classes than a flowchart's. When the floor cannot
+  // find a label it fills the column, which blows a small diagram up.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(MERMAID_POST_PATH);
+
+  const svg = diagramContaining(page, 'Opens the fixture').locator('svg');
+  await expect(svg).toBeVisible();
+  const natural = await svg.evaluate((el: SVGSVGElement) => el.viewBox.baseVal.width);
+  expect(requireBox(await svg.boundingBox()).width).toBeLessThanOrEqual(natural + 1);
 });
 
 test('a complex diagram stops shrinking at the floor and scrolls inside itself', async ({
@@ -296,7 +308,7 @@ async function diagramColours(page: Page): Promise<Record<string, string>> {
     if (!svg) return { label: '', nodeFill: '', nodeStroke: '', edgeStroke: '' };
     const label = svg.querySelector('.nodeLabel');
     const node = svg.querySelector('.node rect, .node polygon, .basic rect');
-    const edge = svg.querySelector('.edgePath path, path.flowchart-link');
+    const edge = svg.querySelector('.flowchart-link path');
     return {
       label: label ? getComputedStyle(label).color : '',
       nodeFill: node ? getComputedStyle(node).fill : '',
@@ -408,21 +420,28 @@ test('the legibility floor still holds after a re-theme', async ({ page }) => {
   await expect(scroll).toHaveAttribute('tabindex', '0');
 });
 
-test('a page without a mermaid block never fetches the mermaid chunk', async ({ page }) => {
+test('a page without a mermaid block never fetches the mermaid library', async ({ page }) => {
   // The Mermaid.astro wrapper script itself ships on every page (same as
-  // Lightbox) — it's the tiny, dependency-free querySelector check. What
-  // must NOT happen off a mermaid page is the dynamic `import('mermaid')`
-  // resolving to the actual npm package chunk, which Vite names
-  // `mermaid*.core.<hash>.js` (distinct from our own component's
-  // `Mermaid.astro_astro_type_script...` chunk).
-  const mermaidPackageRequests: string[] = [];
-  page.on('request', (request) => {
-    if (/\/mermaid[^/]*\.core[.-]/i.test(request.url())) mermaidPackageRequests.push(request.url());
-  });
+  // Lightbox): it's the tiny, dependency-free querySelector check. What must
+  // NOT happen off a mermaid page is the dynamic import reaching the library.
+  // Found by an attribute the library writes, not by chunk name: the names
+  // belong to the bundler and changed with Mermaid 13.
+  const libraryScripts = async (path: string) => {
+    const bodies: Promise<string>[] = [];
+    const collect = (response: Response) => {
+      if (response.ok() && response.request().resourceType() === 'script') {
+        bodies.push(response.text());
+      }
+    };
+    page.on('response', collect);
+    await page.goto(path);
+    // Give any stray dynamic import a moment to fire before asserting absence.
+    await page.waitForLoadState('networkidle');
+    page.off('response', collect);
+    return (await Promise.all(bodies)).filter((body) => body.includes('data-mermaid-version'));
+  };
 
-  await page.goto('/posts/');
-  // Give any stray dynamic import a moment to fire before asserting absence.
-  await page.waitForLoadState('networkidle');
-
-  expect(mermaidPackageRequests).toEqual([]);
+  expect(await libraryScripts('/posts/')).toHaveLength(0);
+  // The control: the same check does see the library where there is a diagram.
+  expect((await libraryScripts(MERMAID_POST_PATH)).length).toBeGreaterThan(0);
 });
