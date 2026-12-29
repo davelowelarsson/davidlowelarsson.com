@@ -156,13 +156,19 @@
     if (!mermaid) return;
     const { svg, bindFunctions } = await mermaid.render(`mermaid-${nextId++}`, source);
     if (current !== pass) return;
-    scroll.innerHTML = svg;
-    bindFunctions?.(scroll);
-    // The floor is measured from the RENDERED diagram, so it has to be applied
-    // again after every re-theme: a different theme can change label metrics,
-    // and a stale decision would leave the diagram sized for a drawing that no
-    // longer exists.
-    applyFloor(figure, scroll);
+    const previous = [...scroll.childNodes];
+    try {
+      scroll.innerHTML = svg;
+      bindFunctions?.(scroll);
+      // The floor is measured from the RENDERED diagram, so it has to be applied
+      // again after every re-theme: a different theme can change label metrics,
+      // and a stale decision would leave the diagram sized for a drawing that no
+      // longer exists.
+      applyFloor(figure, scroll);
+    } catch (error) {
+      scroll.replaceChildren(...previous);
+      throw error;
+    }
   }
 
   /** Re-initialise on the current ground and re-draw everything. */
@@ -189,16 +195,15 @@
       // past the column and make it scroll on a desktop.
       flowchart: { padding: 8, rankSpacing: 36 },
     });
-    for (const diagram of diagrams) {
-      if (current !== pass) return;
-      try {
-        await draw(diagram, current);
-      } catch (error) {
-        // One diagram that fails must not take the ones after it down too. Its
-        // source, or its previous drawing, is still on the page.
-        console.error('Could not draw a diagram', error);
-      }
-    }
+    // Side by side, so a diagram that fails or never finishes loading does not
+    // hold up the others. Its source, or its previous drawing, stays on the page.
+    await Promise.all(
+      diagrams.map((diagram) =>
+        draw(diagram, current).catch((error) => {
+          console.error('Could not draw a diagram', error);
+        }),
+      ),
+    );
   }
 
   async function renderMermaid() {

@@ -451,6 +451,37 @@ test('a diagram that cannot be drawn keeps its source and does not stop the next
   await expect(page.locator('code.language-mermaid').first()).toContainText(SIMPLE_LABEL);
 });
 
+test('a diagram whose script never arrives does not hold up the others', async ({ page }) => {
+  let held = false;
+  await interceptScripts(page, 'flowchart-link', () => {
+    held = true;
+  });
+  await page.goto(MERMAID_POST_PATH);
+
+  await expect(diagramContaining(page, 'Opens the fixture').locator('svg')).toBeVisible();
+  expect(held, 'nothing was held back').toBe(true);
+  await expect(page.locator('code.language-mermaid').first()).toContainText(SIMPLE_LABEL);
+});
+
+test('a diagram that breaks while it is put in place gets its source back', async ({ page }) => {
+  // Measuring is the last step, after the source has left the page.
+  await page.addInitScript(() => {
+    Object.defineProperty(SVGSVGElement.prototype, 'viewBox', {
+      get() {
+        throw new Error('forced failure');
+      },
+    });
+  });
+  const failed = page.waitForEvent('console', (message) =>
+    message.text().includes('Could not draw a diagram'),
+  );
+  await page.goto(MERMAID_POST_PATH);
+  await failed;
+
+  await expect(page.locator('code.language-mermaid')).toHaveCount(3);
+  await expect(page.locator('code.language-mermaid').first()).toBeVisible();
+});
+
 test('the legibility floor still holds after a re-theme', async ({ page }) => {
   // Re-theming re-renders, which throws away the sizing the floor applied. If
   // the floor were not re-applied, a diagram would silently revert to
