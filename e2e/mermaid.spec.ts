@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, type Response, type Route, test } from '@playwright/test';
 import { LEGIBILITY_FLOOR_PX as FLOOR_PX } from '../src/lib/legibility';
 import { KITCHEN_SINK, KITCHEN_SINK_MARKDOWN } from './fixtures';
 
@@ -142,6 +142,18 @@ test('a simple diagram fits without scrolling on a phone', async ({ page }) => {
   // region — there would be nothing to reach.
   await expect(scroll).not.toHaveAttribute('tabindex', '0');
   await expect(scroll).not.toHaveAttribute('role', 'region');
+});
+
+test('a sequence diagram is not stretched past its own size', async ({ page }) => {
+  // Its labels carry other classes than a flowchart's. When the floor cannot
+  // find a label it fills the column, which blows a small diagram up.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(MERMAID_POST_PATH);
+
+  const svg = diagramContaining(page, 'Opens the fixture').locator('svg');
+  await expect(svg).toBeVisible();
+  const natural = await svg.evaluate((el: SVGSVGElement) => el.viewBox.baseVal.width);
+  expect(requireBox(await svg.boundingBox()).width).toBeLessThanOrEqual(natural + 1);
 });
 
 test('a complex diagram stops shrinking at the floor and scrolls inside itself', async ({
@@ -296,7 +308,7 @@ async function diagramColours(page: Page): Promise<Record<string, string>> {
     if (!svg) return { label: '', nodeFill: '', nodeStroke: '', edgeStroke: '' };
     const label = svg.querySelector('.nodeLabel');
     const node = svg.querySelector('.node rect, .node polygon, .basic rect');
-    const edge = svg.querySelector('.edgePath path, path.flowchart-link');
+    const edge = svg.querySelector('.flowchart-link path');
     return {
       label: label ? getComputedStyle(label).color : '',
       nodeFill: node ? getComputedStyle(node).fill : '',
@@ -381,6 +393,64 @@ test('the theme control re-themes the diagram without a reload', async ({ page }
   ).toBe(true);
 });
 
+/** Calls `handle` for the scripts that contain `marker`, and lets the rest through. */
+async function interceptScripts(page: Page, marker: string, handle: (route: Route) => unknown) {
+  await page.route('**/*.js', async (route) => {
+    const response = await route.fetch();
+    if ((await response.text()).includes(marker)) await handle(route);
+    else await route.fulfill({ response });
+  });
+}
+
+test('a theme change while diagrams are still being drawn reaches all of them', async ({
+  page,
+}) => {
+  let release = () => {};
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let held = false;
+  // Holds back the sequence renderer, so the first pass cannot finish.
+  await interceptScripts(page, 'autonumber', async (route) => {
+    held = true;
+    await released;
+    await route.continue();
+  });
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(MERMAID_POST_PATH);
+  await expect(page.locator('.mermaid-diagram svg').first()).toBeVisible();
+  await expect.poll(() => held, { message: 'nothing was held back' }).toBe(true);
+  await page.locator('[data-theme-set="dark"]').click();
+  release();
+
+  const { ink } = await tokens(page);
+  await expect(diagramContaining(page, 'Opens the fixture').locator('svg')).toBeVisible();
+  await expect
+    .poll(() =>
+      page.locator('.mermaid-diagram svg').evaluateAll((all) =>
+        all.map((svg) => {
+          const { color } = getComputedStyle(svg.querySelector('.html-label') ?? svg);
+          // Contrast text computes to `color(srgb 0-1 …)`, the rest to `rgb(0-255 …)`.
+          const scale = color.startsWith('color(') ? 255 : 1;
+          const channels = color.match(/[\d.]+/g) ?? [];
+          return `rgb(${channels.map((channel) => Math.round(Number(channel) * scale)).join(', ')})`;
+        }),
+      ),
+    )
+    .toEqual([ink, ink, ink]);
+});
+
+test('a diagram that cannot be drawn keeps its source and does not stop the next', async ({
+  page,
+}) => {
+  await interceptScripts(page, 'flowchart-link', (route) => route.abort());
+  await page.goto(MERMAID_POST_PATH);
+
+  await expect(diagramContaining(page, 'Opens the fixture').locator('svg')).toBeVisible();
+  await expect(page.locator('code.language-mermaid').first()).toContainText(SIMPLE_LABEL);
+});
+
 test('the legibility floor still holds after a re-theme', async ({ page }) => {
   // Re-theming re-renders, which throws away the sizing the floor applied. If
   // the floor were not re-applied, a diagram would silently revert to
@@ -393,8 +463,11 @@ test('the legibility floor still holds after a re-theme', async ({ page }) => {
   await expect(complex.locator('svg')).toBeVisible();
   const scroll = complex.locator('.mermaid-diagram__scroll');
   expect(await scrollsSideways(scroll)).toBe(true);
+  const firstDrawing = (await complex.locator('svg').getAttribute('id')) ?? '';
 
   await page.locator('[data-theme-set="dark"]').click();
+  // Wait for the replacement, or everything below measures the old drawing.
+  await expect(complex.locator('svg')).not.toHaveAttribute('id', firstDrawing);
   await expect
     .poll(() => scrollsSideways(scroll), {
       message: 'the diagram lost its floor sizing when the theme changed',
@@ -408,21 +481,32 @@ test('the legibility floor still holds after a re-theme', async ({ page }) => {
   await expect(scroll).toHaveAttribute('tabindex', '0');
 });
 
-test('a page without a mermaid block never fetches the mermaid chunk', async ({ page }) => {
+test('a page without a mermaid block never fetches the mermaid library', async ({ page }) => {
   // The Mermaid.astro wrapper script itself ships on every page (same as
-  // Lightbox) — it's the tiny, dependency-free querySelector check. What
-  // must NOT happen off a mermaid page is the dynamic `import('mermaid')`
-  // resolving to the actual npm package chunk, which Vite names
-  // `mermaid*.core.<hash>.js` (distinct from our own component's
-  // `Mermaid.astro_astro_type_script...` chunk).
-  const mermaidPackageRequests: string[] = [];
-  page.on('request', (request) => {
-    if (/\/mermaid[^/]*\.core[.-]/i.test(request.url())) mermaidPackageRequests.push(request.url());
-  });
+  // Lightbox): it's the tiny, dependency-free querySelector check. What must
+  // NOT happen off a mermaid page is the dynamic import reaching the library.
+  // Found by strings the library and its label plugin write, not by chunk name: the names
+  // belong to the bundler and changed with Mermaid 13.
+  const loadedScripts = async (path: string) => {
+    const bodies: Promise<string>[] = [];
+    const collect = (response: Response) => {
+      if (response.ok() && response.request().resourceType() === 'script') {
+        bodies.push(response.text());
+      }
+    };
+    page.on('response', collect);
+    await page.goto(path);
+    // Give any stray dynamic import a moment to fire before asserting absence.
+    await page.waitForLoadState('networkidle');
+    page.off('response', collect);
+    return (await Promise.all(bodies)).join('\n');
+  };
 
-  await page.goto('/posts/');
-  // Give any stray dynamic import a moment to fire before asserting absence.
-  await page.waitForLoadState('networkidle');
-
-  expect(mermaidPackageRequests).toEqual([]);
+  const without = await loadedScripts('/posts/');
+  const withDiagram = await loadedScripts(MERMAID_POST_PATH);
+  for (const marker of ['data-mermaid-version', 'mermaid-html-label']) {
+    expect(without).not.toContain(marker);
+    // The control: the same check does see it where there is a diagram.
+    expect(withDiagram).toContain(marker);
+  }
 });
