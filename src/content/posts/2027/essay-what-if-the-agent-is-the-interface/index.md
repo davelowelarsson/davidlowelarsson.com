@@ -2,8 +2,9 @@
 title: "What if the agent is the interface?"
 description: "My daughter gets flashcards and quizzes made just for her by an agent. So what should we, who build things for people to learn from, be building?"
 pubDate: 2027-02-18
+liveFrom: 2027-02-18
 category: essay
-draft: true
+draft: false
 tags: ["ai", "learning", "accessibility", "software-engineering"]
 cover: ./cow-and-the-stock-chart.jpg
 coverAlt: A cow wearing glasses in a field, looking closely at a stock market chart on an easel.
