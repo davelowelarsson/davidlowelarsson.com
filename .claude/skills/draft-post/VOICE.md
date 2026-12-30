@@ -152,6 +152,19 @@ David's explicit instruction.
   if he cannot readily explain a sentence, interview him or rewrite it plainly.
   Specialist shorthand is fine once explained, not as a compressed substitute
   for the explanation.
+- **Lessons are David's own** (confirmed 2026-12-30). Never invent a lesson, a
+  "next time I would ..." or a clever closing thought for him. He replaced the
+  invented ones in two TILs with what he really took with him ("I'll continue
+  testing it and see if I like it or not"). A plain opinion is a fine ending. If
+  there is no lesson yet, ask.
+- **Show what happened** (confirmed 2026-12-30). Name the actual task, error or
+  outage. "The goal needed a service that was offline" became building a
+  recommendation algorithm while its service had an outage, and "I couldn't find
+  it" became the real error, `Unknown mode: "call"`. An example he makes up says
+  so ("I made those two up").
+- **Say the feeling plainly** (confirmed 2026-12-30). "It was a little annoying
+  too", "I feel positive", "the cow is a bit scary ...". He cut clever doubts
+  written for him, like "all the way out to the button".
 - **Specific claims carry their source.** Keep verified versions, counts, and
   dependency chains; they make the investigation real. For important claims
   such as security advisories, name where David found them and link the source
