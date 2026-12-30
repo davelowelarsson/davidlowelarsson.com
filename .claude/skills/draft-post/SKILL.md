@@ -44,8 +44,8 @@ placeholder slots (concept + alt text) and, when the post leans on external
 docs, a closing `## Links` section — into a new bundle:
 `src/content/posts/<year>/<slug>/index.md` with frontmatter
 (`title`, `description`, `pubDate`, `category`, `draft: true`, `tags`).
-Always `draft: true`. Before handing it over, self-run check mode (below) on
-your own draft and fix what it flags. Then run a traceability pass: preserve
+Always `draft: true`. Before handing it over, run `npm run prose -- <path>` and
+check mode (below) on your own draft and fix what they flag. Then run a traceability pass: preserve
 David's supplied phrases, reactions, asides, and working vocabulary where
 they fit; do not translate them all into cleaner professional abstractions.
 Never invent texture to satisfy this pass. Do not deliver prose that fails
@@ -53,8 +53,9 @@ the canon.
 
 ## Mode: check — voice-lint, never rewrite
 
-`/draft-post check <path>` (or any ask to review a draft's voice). Read the
-file, measure it against VOICE.md, and return a **flag list** — do not edit
+`/draft-post check <path>` (or any ask to review a draft's voice). Run
+`npm run prose -- <path>` and put its findings in the list, then read the file,
+measure it against VOICE.md for everything Vale can't see, and return a **flag list** — do not edit
 the file:
 
 ```
@@ -76,7 +77,28 @@ Any other instruction — "third paragraph, lean into X", "make it fit this
 image", "shorter close" — is an edit session inside the loaded voice. Make
 the requested change, keep everything else untouched (especially David's own
 texture), and mention if the change pushes the post against a VOICE.md rule
-rather than silently complying or silently refusing.
+rather than silently complying or silently refusing. Then run
+`npm run prose -- <path>`.
+
+## Mode: learn — from what David changed
+
+Run it when David has edited or reworked a draft, at the latest when the Post is
+ready to merge.
+
+1. Compare the first draft with the current text:
+   `git diff --word-diff <first-draft-commit> HEAD -- <path>`. After a squash
+   merge, `gh pr view <n> --json commits` still lists the first draft.
+2. Leave out facts, links and dates. Look for a kind of change he made more than
+   once, here or in earlier Posts.
+3. Propose at most three rules, each with a before and after from the diff and
+   where it belongs: a pattern a regular expression can find goes in
+   `.vale/styles/David`, everything else in VOICE.md under "David-confirmed
+   current register".
+4. Add only what David approves. A new Vale rule gets a case in
+   `src/lib/prose-rules.test.ts` and has to stay quiet on the Tier 1 canon.
+   Also propose removing a rule he keeps overruling.
+
+No pattern is a fine result. Say so and add nothing.
 
 ## Canon maintenance
 

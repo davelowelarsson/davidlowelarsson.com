@@ -1,0 +1,10 @@
+extends: existence
+message: "David never writes \"%s\""
+level: error
+ignorecase: true
+tokens:
+  - terse
+  - arguably
+  - it could be said
+  - in summary
+  - in this post I will

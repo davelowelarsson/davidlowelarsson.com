@@ -1,0 +1,7 @@
+extends: existence
+message: "Colon-subtitle heading. Use a short noun phrase or a question"
+level: warning
+scope: heading
+nonword: true
+tokens:
+  - '\w: \w'

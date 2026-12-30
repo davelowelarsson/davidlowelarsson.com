@@ -224,7 +224,9 @@ should not grant itself that license.
 ## Anti-patterns (the LLM tells — check mode flags these)
 
 Measured against the canon, these are absent or near-absent; their presence
-marks prose that isn't David:
+marks prose that isn't David. `npm run prose` catches the mechanical ones
+(em-dashes, semicolons, contrast set-ups, colon headings, vetoed words), the
+rest take a reader:
 
 1. Antithesis set-pieces — "That is not X. It is Y." / "not X, but Y" — max
    once per post, ideally zero. Symmetric aphorism pairs ("The tool arrives on

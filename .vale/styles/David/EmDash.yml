@@ -1,0 +1,7 @@
+extends: existence
+message: "No em-dash. Use a comma, a full stop or '...'"
+level: error
+nonword: true
+tokens:
+  - '—'
+  - ' – '

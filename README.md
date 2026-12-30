@@ -143,15 +143,25 @@ was.
 
 **Never blocks CI.** `npm run media:check` reconciles every embed against
 R2, the manifest, and local disk, but only ever warns (exit 0) — it runs
-from a local pre-commit hook, not `.github/workflows/ci.yml`. Install the
-hook once per clone:
-
-```sh
-git config core.hooksPath .githooks
-```
+from the local pre-commit hook, not `.github/workflows/ci.yml`. `npm install`
+turns the hook on.
 
 A post referencing media that hasn't been synced yet just gets a local
 warning; the build and deploy never fail because of it.
+
+## The prose check
+
+[Vale](https://vale.sh) checks Posts against David's own writing rules in
+`.vale/styles/David` ([why these](docs/adr/0014-prose-rules-in-vale.md)).
+Install it once with `brew install vale`.
+
+- **By hand**: `npm run prose -- src/content/posts/2027/<slug>`
+- **On commit**: the pre-commit hook checks the Posts in the commit. Errors stop
+  it, warnings don't.
+- **While writing**: the recommended VS Code extension underlines findings.
+
+For a quote that has to keep its em-dash, put `<!-- vale off -->` and
+`<!-- vale on -->` around it (`{/* vale off */}` in `.mdx`).
 
 ## The publish loop
 

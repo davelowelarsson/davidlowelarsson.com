@@ -1,0 +1,6 @@
+extends: existence
+message: "Semicolon. Use a comma or start a new sentence"
+level: warning
+nonword: true
+tokens:
+  - '[\p{Ll})]; '
