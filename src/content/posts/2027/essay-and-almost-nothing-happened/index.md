@@ -34,7 +34,7 @@ That also showed us that some of our green checks couldn't be trusted. When we r
 
 So when we stood there in front of the big screen, the only step left was to switch the users. We had compared, tested and used the new path ourselves for a long time, and the graphs did what we hoped they would.
 
-But we had missed one thing, a webhook from GitHub that needed to reach something inside our network. It wasn't declared in our routes like everything else, so it was hidden a bit better. For about an hour our GitHub Actions weren't triggered as fast, and the Argo CD applications weren't updated as fast. Our users never noticed, and it's not really that big of a mistake 😉.
+But we had missed one thing, a webhook from GitHub that needed to reach something inside our network. It wasn't declared in our routes like everything else, so it was hidden a bit better. For about an hour our GitHub Actions weren't triggered as fast, and the Argo CD applications weren't updated as fast. So it's not really that big of a mistake 😉.
 
 ## Did it need to take so long?
 
