@@ -48,4 +48,4 @@ I fixed typos in that ownership post the same day it went live, so publishing is
 
 It's also a safe place to explore this way of working. If an agent gets something wrong here I fix a blog post, nobody loses a service they depend on.
 
-I keep reading about agentic coding, AI factories and how agents will take over more and more. If this is how I work now ... [what do I need to learn?](/posts/essay-what-do-i-need-to-learn-now/) That's the next post.
+I keep reading about agentic coding, AI factories and how agents will take over more and more. If this is how I work now ... what do I need to learn? I get into that in [What do I need to learn now?](/posts/essay-what-do-i-need-to-learn-now/)
