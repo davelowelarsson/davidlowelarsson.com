@@ -107,12 +107,13 @@ export function findOrphans(manifest: Manifest, referencedKeys: Iterable<string>
   return Object.keys(manifest).filter((key) => !referenced.has(key));
 }
 
+const CODE_BLOCK = /^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1/gm;
 const MEDIA_TAG_SRC = /<Video\b[^>]*\bsrc=["']([^"']+)["']/g;
 
-/** Every relative R2 key referenced by a `<Video src="...">` in a post body. Absolute http(s) URLs are not R2-managed, so they're excluded. */
+/** Every relative R2 key referenced by a `<Video src="...">` in a post body. Absolute http(s) URLs are not R2-managed and code blocks only show examples, so both are excluded. */
 export function extractMediaRefs(source: string): string[] {
   const refs: string[] = [];
-  for (const match of source.matchAll(MEDIA_TAG_SRC)) {
+  for (const match of source.replace(CODE_BLOCK, '').matchAll(MEDIA_TAG_SRC)) {
     const src = match[1];
     // Normalize to the same key form used everywhere else, so a leading-slash
     // src reconciles against the manifest/local keys instead of falsely reading
