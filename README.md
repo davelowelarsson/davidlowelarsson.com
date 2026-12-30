@@ -156,8 +156,8 @@ warning; the build and deploy never fail because of it.
 Install it once with `brew install vale`.
 
 - **By hand**: `npm run prose -- src/content/posts/2027/<slug>`
-- **On commit**: the pre-commit hook checks the Posts in the commit. Errors stop
-  it, warnings don't.
+- **On commit**: the pre-commit hook checks the Posts in the commit. New errors
+  stop it, warnings don't.
 - **While writing**: the recommended VS Code extension underlines findings.
 
 For a quote that has to keep its em-dash, put `<!-- vale off -->` and

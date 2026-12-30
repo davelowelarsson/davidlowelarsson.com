@@ -55,7 +55,7 @@ the canon.
 
 `/draft-post check <path>` (or any ask to review a draft's voice). Run
 `npm run prose -- <path>` and put its findings in the list, then read the file,
-measure it against VOICE.md for everything Vale can't see, and return a **flag list** — do not edit
+measure it against all of VOICE.md, and return a **flag list** — do not edit
 the file:
 
 ```
@@ -85,9 +85,10 @@ rather than silently complying or silently refusing. Then run
 Run it when David has edited or reworked a draft, at the latest when the Post is
 ready to merge.
 
-1. Compare the first draft with the current text:
-   `git diff --word-diff <first-draft-commit> -- <path>`. After a squash
-   merge, `gh pr view <n> --json commits` still lists the first draft.
+1. Compare the version David was last shown with his rewrite:
+   `git diff --word-diff <that-commit> -- <path>`. If agent edits are mixed in,
+   use only what he wrote or asked for, and ask when unsure. After a squash
+   merge, `gh pr view <n> --json commits` still lists the commits.
 2. Leave out facts, links and dates. Look for a kind of change he made more than
    once, here or in earlier Posts.
 3. Propose at most three rules, each with a before and after from the diff and

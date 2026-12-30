@@ -10,7 +10,8 @@ posts=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR
 # (issue #10, ADR 0005).
 npm run --silent media:check
 
-# Prose: David's own rules. Errors stop the commit, warnings are shown (ADR 0014).
+# Prose: David's own rules. New errors stop the commit, everything else is
+# shown (ADR 0014).
 if ! command -v vale >/dev/null 2>&1; then
   echo "This commit changes a Post, and the prose check needs Vale: brew install vale" >&2
   exit 1
@@ -18,11 +19,21 @@ fi
 
 # Check the staged text, which can differ from the copy on disk.
 root=$PWD
-staged=$(mktemp -d) || exit 1
-trap 'rm -rf "$staged"' EXIT
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
 # Post paths are slugs, so splitting on whitespace is safe.
 # shellcheck disable=SC2086
-git checkout-index --prefix="$staged/" -- $posts || exit 1
-cd "$staged" || exit 1
+git checkout-index --prefix="$tmp/" -- $posts || exit 1
+cd "$tmp" || exit 1
 # shellcheck disable=SC2086
-vale --config="$root/.vale.ini" $posts
+vale --config="$root/.vale.ini" $posts && exit 0
+
+# Older Posts have errors from before the rules, so compare with the last commit.
+errors() { vale --config="$root/.vale.ini" --minAlertLevel=error --output=line . | wc -l; }
+now=$(errors)
+for post in $posts; do
+  git -C "$root" show "HEAD:$post" >"$post" 2>/dev/null || : >"$post"
+done
+[ "$now" -le "$(errors)" ] && exit 0
+echo "This commit adds prose errors. Fix them, or see \"The prose check\" in README.md." >&2
+exit 1

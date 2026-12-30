@@ -225,7 +225,7 @@ mode must not flag them:
 | --- | --- | --- |
 | essay / personal story | 350–900 | concrete trigger → 2–4 plain-phrase sections → hedged, forward-looking close |
 | experiment | 600–1000 | what I wanted (boring goal) → what I did, narrated → what it cost / doesn't solve → "next iteration" close |
-| til | 200–300 prose (blocks don't count) | one thing learned, any domain (code, kids, cooking, wood); hook on the moment of surprise → brief final learning in wording that follows the post; optionally carries a copyable block (config, command, recipe); tags carry the subject |
+| til | 200–300 prose (blocks don't count) | one thing learned, any domain (code, kids, cooking, wood); hook on the moment of surprise → brief final learning or plain opinion of his own, in wording that follows the post; optionally carries a copyable block (config, command, recipe); tags carry the subject |
 | Swedish personal | 120–400 | no headings, images, plain close |
 
 The brief TIL closer and the honest-limitations section are site conventions
