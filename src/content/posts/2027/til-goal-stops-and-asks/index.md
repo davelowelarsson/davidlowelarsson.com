@@ -11,7 +11,7 @@ tags: ["ai", "claude-code", "agents", "developer-experience"]
 I was trying to build a new and improved recommendation algorithm, and I used `/goal` in Claude Code for it, which I do more and more. I tell it what done looks like and it keeps working, turn after turn, until it gets there. But the recommendation service it needed had an outage, so there wasn't much it could do except wait ... and then I got this:
 
 ```text
-A hook blocked the turn from ending 9 consecutive times, overriding and ending turn.
+A hook blocked the turn from ending 9 consecutive times—overriding and ending turn. [...]
 
 Goal paused · goal checks kept finding it unmet this turn · send a message to continue
 ```
