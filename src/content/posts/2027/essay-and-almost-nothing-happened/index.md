@@ -10,7 +10,9 @@ cover: ./the-big-x.png
 coverAlt: Illustration of two lines crossing in a big X, nginx traffic going down and Gateway API traffic going up.
 ---
 
-We were in the office, gathered around a big screen, and everyone was looking at the same graph. The nginx traffic went down, the Gateway API traffic went up, and in the middle they crossed and made a big X. While it happened we ran our comparisons and checked the logs and everything ... and almost nothing happened. It was fun, and pretty boring 😁.
+We were in the office, gathered around a big screen, and everyone was looking at the same graph. The nginx traffic went down, the Gateway API traffic went up, and in the middle they crossed and made a big X. While it happened we ran our comparisons and checked the logs and everything ... and almost nothing happened. It was fun, and pretty boring.
+
+Like all successful migrations should be.
 
 ![Illustration of two lines crossing in a big X, nginx traffic going down and Gateway API traffic going up, with the note "almost nothing happened" where they meet.](./the-big-x.svg)
 
@@ -28,7 +30,7 @@ Then we moved one application at a time, and we started with the internal paths.
 
 ![Illustration of five steps going up: compare both paths, one application at a time, colleagues go first, keep both running, switch the users.](./steps-of-trust.svg)
 
-That also showed us that some of our green checks couldn't be trusted. When we release a new version we run a load test against it, and automatic checks look at the metrics to decide if it's healthy. We pointed them at the new gateway early, and saw that a version could go green even if it had no traffic at all 😱. Now that's marked as inconclusive, so we get a flag that says ... we expected a load test here, but it looks like nothing came through.
+That also showed us that some of our green checks couldn't be trusted. We had Argo Rollouts switch to analyze the Gateway API traffic instead of the nginx metrics. When we release a new version we run a load test against it, and automatic checks look at the metrics to decide if it's healthy. And then we saw that a version could go green even if it had no traffic at all 😱. Now that's marked as inconclusive, so we get a flag that says ... we expected a load test here, but it looks like nothing came through.
 
 ## The hidden webhook
 
