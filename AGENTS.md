@@ -55,10 +55,21 @@
   floor. Cycles renew themselves through GitHub issues. Before proposing
   what/when to publish, read `docs/publishing-routine.md` and the open
   `content`-labelled `Content roadmap` issue. David drives all writing — never draft post content into issues unasked.
-- **Voice**: any work on post prose — drafting, editing, reviewing tone — goes
-  through the `/draft-post` skill (`.claude/skills/draft-post/`), which loads
-  David's voice guide (`VOICE.md`, Tier 1 canon). Never draft or revise post
-  content in your own voice.
+- **Voice**: applies to all work on the text of a Post, including titles,
+  descriptions, captions, typo fixes and reviews, whichever agent or tool does
+  it. Never draft or revise it in your own voice.
+  1. Read `.claude/skills/draft-post/VOICE.md` first. For drafting, editing and
+     tone, follow the `/draft-post` skill next to it.
+  2. Run `npm run prose -- <post>` after every round of edits, and fix what it
+     finds before David reads the text. In text David wrote himself, show him
+     the finding instead of changing it. Don't bypass the pre-commit hook.
+     A warning is a question, not an order: judge it against `VOICE.md`. Vale
+     skips component attributes in `.mdx` (`caption`, `alt`), so read those.
+  3. A clean run is not a review. Never give David an experience, opinion or
+     lesson he hasn't told you about: ask him.
+  4. In a cross-review of a Post, put the Vale result in the checks file and
+     name `VOICE.md` in the focus.
+  5. After David has edited or reworked a draft, run the skill's learn mode.
 - **Obfuscation**: published content uses real names (domains, repos,
   namespaces — that's the voice) but obviously-fake values for any identifier
   that is not otherwise publicly discoverable: tunnel/account/zone IDs,

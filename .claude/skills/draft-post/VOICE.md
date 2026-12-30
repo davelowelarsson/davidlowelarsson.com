@@ -152,6 +152,19 @@ David's explicit instruction.
   if he cannot readily explain a sentence, interview him or rewrite it plainly.
   Specialist shorthand is fine once explained, not as a compressed substitute
   for the explanation.
+- **Lessons are David's own** (confirmed 2026-12-30). Never invent a lesson, a
+  "next time I would ..." or a clever closing thought for him. He replaced the
+  invented ones in two TILs with what he really took with him ("I'll continue
+  testing it and see if I like it or not"). A plain opinion is a fine ending. If
+  there is no lesson yet, ask.
+- **Show what happened** (confirmed 2026-12-30). Name the actual task, error or
+  outage. "The goal needed a service that was offline" became building a
+  recommendation algorithm while its service had an outage, and "I couldn't find
+  it" became the real error, `Unknown mode: "call"`. An example he makes up says
+  so ("I made those two up").
+- **Say the feeling plainly** (confirmed 2026-12-30). "It was a little annoying
+  too", "I feel positive", "the cow is a bit scary ...". He cut clever doubts
+  written for him, like "all the way out to the button".
 - **Specific claims carry their source.** Keep verified versions, counts, and
   dependency chains; they make the investigation real. For important claims
   such as security advisories, name where David found them and link the source
@@ -212,7 +225,7 @@ mode must not flag them:
 | --- | --- | --- |
 | essay / personal story | 350–900 | concrete trigger → 2–4 plain-phrase sections → hedged, forward-looking close |
 | experiment | 600–1000 | what I wanted (boring goal) → what I did, narrated → what it cost / doesn't solve → "next iteration" close |
-| til | 200–300 prose (blocks don't count) | one thing learned, any domain (code, kids, cooking, wood); hook on the moment of surprise → brief final learning in wording that follows the post; optionally carries a copyable block (config, command, recipe); tags carry the subject |
+| til | 200–300 prose (blocks don't count) | one thing learned, any domain (code, kids, cooking, wood); hook on the moment of surprise → brief final learning or plain opinion of his own, in wording that follows the post; optionally carries a copyable block (config, command, recipe); tags carry the subject |
 | Swedish personal | 120–400 | no headings, images, plain close |
 
 The brief TIL closer and the honest-limitations section are site conventions
@@ -224,7 +237,9 @@ should not grant itself that license.
 ## Anti-patterns (the LLM tells — check mode flags these)
 
 Measured against the canon, these are absent or near-absent; their presence
-marks prose that isn't David:
+marks prose that isn't David. `npm run prose` catches the mechanical ones
+(em-dashes, semicolons, contrast set-ups, colon headings, vetoed words), the
+rest take a reader:
 
 1. Antithesis set-pieces — "That is not X. It is Y." / "not X, but Y" — max
    once per post, ideally zero. Symmetric aphorism pairs ("The tool arrives on

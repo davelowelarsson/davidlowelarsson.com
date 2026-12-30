@@ -68,6 +68,15 @@ jobs:
       - if: needs.changes.outputs.app == 'true'
         run: npm run typecheck
       - if: needs.changes.outputs.app == 'true'
+        name: Install Vale for the prose rule tests
+        env:
+          VERSION: 3.33.2
+          SHA256: ef04b950da574cc8eda6bc51293e49efae84026a6a8df7928a7f8ca0333af706
+        run: |
+          curl -fsSL -o /tmp/vale.tar.gz "https://github.com/vale-cli/vale/releases/download/v${VERSION}/vale_${VERSION}_Linux_64-bit.tar.gz"
+          echo "${SHA256}  /tmp/vale.tar.gz" | sha256sum -c -
+          sudo tar -xzf /tmp/vale.tar.gz -C /usr/local/bin vale
+      - if: needs.changes.outputs.app == 'true'
         run: npm test
       - if: needs.changes.outputs.app == 'true'
         run: npx playwright install --with-deps chromium

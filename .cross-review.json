@@ -1,0 +1,5 @@
+{
+  "house_rules": [
+    "Post prose under src/content/posts is reviewed against .claude/skills/draft-post/VOICE.md. Use the Vale result in the checks summary as input, but it covers only part of the guide and skips component attributes such as caption and alt. Look above all for what Vale cannot see: experiences, opinions or lessons David has not confirmed, and lines anyone could have written."
+  ]
+}

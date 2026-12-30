@@ -1,0 +1,9 @@
+extends: existence
+message: "\"%s\" sets up a contrast. Say what it is, plainly"
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - "\\b(?:is|are|was|were|it['’]s)(?: not|n['’]t)\\b[^.!?\\n]{2,70}[.;,] (?:it|that|this)(?: is| was|['’]s)\\b"
+  - "\\bnot (?:just|only|merely)\\b[^.!?\\n]{2,70}\\bbut\\b"
+  - "\\b(?:is|are|was|were) not (?:an? |the )?\\w+, but (?:an? |the )?\\w+[.!]"

@@ -1,10 +1,39 @@
 #!/bin/sh
-# Warn-only local safety net for self-hosted media (issue #10). Never aborts
-# the commit — R2 is the source of truth and CI never gates on media, so
-# this is purely a heads-up for the author. Install once with:
-#   git config core.hooksPath .githooks
-# Bypass any time with `git commit --no-verify`.
+# Turned on by `npm install` (the "prepare" script). Only runs for commits that
+# change a Post. Bypass once with `git commit --no-verify`.
 
+set -- 'src/content/posts/*/index.md' 'src/content/posts/*/index.mdx'
+posts=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR -- "$@")
+[ -z "$posts" ] && exit 0
+
+# Media: warns only. R2 is the source of truth and CI never gates on it
+# (issue #10, ADR 0005).
 npm run --silent media:check
 
-exit 0
+# Prose: David's own rules. New errors stop the commit, everything else is
+# shown (ADR 0014).
+if ! command -v vale >/dev/null 2>&1; then
+  echo "This commit changes a Post, and the prose check needs Vale: brew install vale" >&2
+  exit 1
+fi
+
+# Check the staged text, which can differ from the copy on disk.
+root=$PWD
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+# Post paths are slugs, so splitting on whitespace is safe.
+# shellcheck disable=SC2086
+git checkout-index --prefix="$tmp/" -- $posts || exit 1
+cd "$tmp" || exit 1
+# shellcheck disable=SC2086
+vale --config="$root/.vale.ini" $posts && exit 0
+
+# Older Posts have errors from before the rules, so compare with the last commit.
+errors() { vale --config="$root/.vale.ini" --minAlertLevel=error --output=line . | wc -l; }
+now=$(errors)
+for post in $posts; do
+  git -C "$root" show "HEAD:$post" >"$post" 2>/dev/null || : >"$post"
+done
+[ "$now" -le "$(errors)" ] && exit 0
+echo "This commit adds prose errors. Fix them, or see \"The prose check\" in README.md." >&2
+exit 1

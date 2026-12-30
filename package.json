@@ -16,6 +16,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
+    "prose": "vale",
+    "prepare": "git config core.hooksPath .githooks || true",
     "schedule": "node --experimental-strip-types --no-warnings scripts/schedule.mjs",
     "media:sync": "node --experimental-strip-types scripts/media-sync.mjs",
     "media:check": "node --experimental-strip-types scripts/media-check.mjs",
