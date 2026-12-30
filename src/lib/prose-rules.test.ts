@@ -83,6 +83,13 @@ describe.skipIf(!hasVale)('prose check', () => {
       expect(hook().status).toBe(0);
     });
 
+    it('handles Swedish letters in a slug', () => {
+      const post = 'src/content/posts/2027/första-versionen/index.md';
+      write(post, 'One, two.');
+      git('add', post);
+      expect(hook().status).toBe(0);
+    });
+
     it('lets a warning through and leaves other commits alone', () => {
       write(POST, 'It was flawless; it was broken.');
       git('add', POST);

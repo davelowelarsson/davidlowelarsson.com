@@ -3,7 +3,7 @@
 # change a Post. Bypass once with `git commit --no-verify`.
 
 set -- 'src/content/posts/*/index.md' 'src/content/posts/*/index.mdx'
-posts=$(git diff --cached --name-only --diff-filter=ACMR -- "$@")
+posts=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR -- "$@")
 [ -z "$posts" ] && exit 0
 
 # Media: warns only. R2 is the source of truth and CI never gates on it
