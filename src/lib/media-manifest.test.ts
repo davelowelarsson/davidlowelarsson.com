@@ -178,6 +178,12 @@ describe('extractMediaRefs', () => {
     expect(extractMediaRefs(body)).toEqual(['2026/a/clip.mp4', '2026/b/clip.mp4']);
   });
 
+  it('ignores a <Video> shown as an example in a code block', () => {
+    const body =
+      '<Video src="2026/a/clip.mp4" />\n\n```mdx\n<Video src="my_clip.mp4" />\n```\n\n<Video src="2026/b/clip.mp4" />';
+    expect(extractMediaRefs(body)).toEqual(['2026/a/clip.mp4', '2026/b/clip.mp4']);
+  });
+
   it('returns an empty array when nothing is embedded', () => {
     expect(extractMediaRefs('Just plain markdown, no embeds.')).toEqual([]);
   });
