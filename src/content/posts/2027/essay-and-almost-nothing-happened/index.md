@@ -10,11 +10,9 @@ cover: ./the-big-x.png
 coverAlt: Illustration of two lines crossing in a big X, nginx traffic going down and Gateway API traffic going up.
 ---
 
-We were watching two graphs on a dashboard. The nginx traffic went down, the Gateway API traffic went up, and in the middle they crossed and made a big X. We had tested it so much that there wasn't much left to be nervous about. It was wonderful, and pretty boring 😁.
+We were in the office, gathered around a big screen, and everyone was looking at the same graph. The nginx traffic went down, the Gateway API traffic went up, and in the middle they crossed and made a big X. While it happened we ran our comparisons and checked the logs and everything ... and almost nothing happened. It was fun, and pretty boring 😁.
 
 ![Illustration of two lines crossing in a big X, nginx traffic going down and Gateway API traffic going up, with the note "almost nothing happened" where they meet.](./the-big-x.svg)
-
-Well, almost. We had forgotten a webhook from GitHub that needed to reach something inside our network. So we switched back ... and then got a bit stuck, because DNS had already picked up the new addresses and didn't want to switch back (I think). It wasn't really an outage or a big issue, but we did have to fix the webhooks afterwards.
 
 ## Why change it at all?
 
@@ -24,25 +22,29 @@ Nothing was broken, and we wanted to keep it that way. So we decided to keep usi
 
 ## The ladder of trust
 
-I built a small tool that took the kind of requests our applications really get, sent them through both the old path and the new one, and compared the answers. It found an application that redirected to `https` through nginx but to `http` through the new gateway. Nginx had a lot of these things built in, but with the Gateway API we had to configure them ourselves to get the same behaviour.
+So I built a small tool. It took the kind of requests our applications really get, sent them through both the old path and the new one, and compared the answers. It found an application that redirected to `https` through nginx but to `http` through the new gateway. Nginx had a lot of these things built in, and now we had to configure them ourselves to get the same behaviour. A few of our more advanced cases needed something more than the gateway that is built into Cilium, so we added Envoy Gateway for those.
 
-It also turned out that a few of our more advanced cases needed something more than the gateway we started with. That one is built into Cilium, and we didn't want to rush a Cilium upgrade just for this, so we added Envoy Gateway for those.
-
-Then we moved one application at a time. We have internal paths and external paths, so we could switch the internal ones first. Everyone working at the company tested the new gateway for us, while our users stayed on the path that was already proven.
+Then we moved one application at a time, and we started with the internal paths. Everyone working at the company tested the new gateway for us, while our users stayed on the path that was already proven.
 
 ![Illustration of five steps going up: compare both paths, one application at a time, colleagues go first, keep both running, switch the users.](./steps-of-trust.svg)
 
-We also learned to be suspicious of green checks. When we release a new version we run a load test against it, and automatic checks look at the metrics to decide if it's healthy. Because the internal paths had moved we could point those checks at the new gateway early, and then we saw that they were way too accepting. A version could go green even if it had no traffic at all 😱. Now that's marked as inconclusive, so we get a flag that says ... we expected a load test here, but it looks like nothing came through.
+That also showed us that some of our green checks couldn't be trusted. When we release a new version we run a load test against it, and automatic checks look at the metrics to decide if it's healthy. We pointed them at the new gateway early, and saw that a version could go green even if it had no traffic at all 😱. Now that's marked as inconclusive, so we get a flag that says ... we expected a load test here, but it looks like nothing came through.
 
-## Were we too careful?
+## The hidden webhook
 
-Probably. We could have finished this before summer if we had just pushed through and not been distracted by other things. But we're not that many DevOps engineers and not that many developers, so when something more important comes up we switch and do that instead. March came and went and we were still running nginx. I don't think we're the only ones who have kept something a bit past its end date 😅.
+So when we stood there in front of the big screen, the only step left was to switch the users. We had compared, tested and used the new path ourselves for a long time, and the graphs did what we hoped they would.
 
-But the slow way gave us something too. While we were moving, everything else was changing around it, with new versions of the applications going out all the time. So the new path didn't just work on the day we tested it, it kept working in the long haul. I'd like to say that was the plan, but part of it was just us being busy.
+But we had missed one thing, a webhook from GitHub that needed to reach something inside our network. It wasn't declared in our routes like everything else, so it was hidden a bit better. For about an hour our GitHub Actions weren't triggered as fast, and the Argo CD applications weren't updated as fast. Our users never noticed, and it's not really that big of a mistake 😉.
 
-In January I wrote in [another post](/posts/essay-what-do-i-need-to-learn-now/) that an agent can probably do a lot of the work in a big migration in a day or two. I still think so, the tool itself took about two days to build. But trust is more like a ladder, it takes time, and I don't know how many of the steps we can skip just because the change got cheaper.
+## Did it need to take so long?
 
-Next time I'd like to climb a bit faster, and remember the webhooks ... we'll see.
+No, I don't think so. We could have finished this before summer, but we're not that many DevOps engineers and not that many developers, so when something more important comes up we switch and do that instead. March came and went and we were still running nginx. I don't think we're the only ones who have kept something a bit past its end date 😅.
+
+The slow way gave us something too. New versions of the applications went out all the time while we were moving, and the new path kept working through all of it. I'd like to say that was the plan, but part of it was just us being busy.
+
+In January I wrote in [another post](/posts/essay-what-do-i-need-to-learn-now/) that an agent can probably do a lot of the work in a big migration in a day or two. I still think so, the tool itself took about two days to build. But trust is more like a ladder, and I don't know how many of the steps we can skip just because the change got cheaper.
+
+Maybe we should do it as one change next time, so we can focus on it, do the work, do the switch, and then finish it and move along. And remember the webhooks ... we'll see.
 
 ## Links
 
