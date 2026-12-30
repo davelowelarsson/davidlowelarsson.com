@@ -86,7 +86,7 @@ Run it when David has edited or reworked a draft, at the latest when the Post is
 ready to merge.
 
 1. Compare the first draft with the current text:
-   `git diff --word-diff <first-draft-commit> HEAD -- <path>`. After a squash
+   `git diff --word-diff <first-draft-commit> -- <path>`. After a squash
    merge, `gh pr view <n> --json commits` still lists the first draft.
 2. Leave out facts, links and dates. Look for a kind of change he made more than
    once, here or in earlier Posts.

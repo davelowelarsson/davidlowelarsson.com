@@ -1,27 +1,44 @@
-import { spawnSync } from 'node:child_process';
-import { describe, expect, it } from 'vitest';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 // The rules in .vale/styles/David are regular expressions, so what they must
 // leave alone matters as much as what they catch. Vale is a separate binary
 // (`brew install vale`) that CI does not have.
 const hasVale = spawnSync('vale', ['--version']).status === 0;
+const POST = 'src/content/posts/2027/a-post/index.md';
 
-function rulesHit(text: string): string[] {
-  const { stdout } = spawnSync('vale', ['--output=JSON', '--ext=.md'], {
-    input: text,
-    encoding: 'utf8',
+describe.skipIf(!hasVale)('prose check', () => {
+  let repo: string;
+  const write = (path: string, text: string) => {
+    mkdirSync(join(repo, path, '..'), { recursive: true });
+    writeFileSync(join(repo, path), text);
+  };
+
+  beforeEach(() => {
+    repo = mkdtempSync(join(tmpdir(), 'prose-'));
+    for (const path of ['.vale.ini', '.vale', '.githooks']) {
+      cpSync(path, join(repo, path), { recursive: true });
+    }
   });
-  const alerts = Object.values(JSON.parse(stdout) as Record<string, { Check: string }[]>).flat();
-  return alerts.map(({ Check }) => Check.replace('David.', ''));
-}
+  afterEach(() => rmSync(repo, { recursive: true, force: true }));
 
-describe.skipIf(!hasVale)('prose rules', () => {
+  function rulesHit(text: string, path = POST): string[] {
+    write(path, text);
+    const { stdout } = spawnSync('vale', ['--output=JSON', path], { cwd: repo, encoding: 'utf8' });
+    const alerts = Object.values(JSON.parse(stdout) as Record<string, { Check: string }[]>).flat();
+    return alerts.map(({ Check }) => Check.replace('David.', ''));
+  }
+
   it.each([
     ['EmDash', 'It works — mostly.'],
     ['Semicolon', 'The execution was flawless; the evidence was broken.'],
     ['ColonHeading', '## The first version: automation without autonomy'],
     ['Antithesis', "What makes it wild isn't just that it fell. It's the size."],
     ['Antithesis', 'It is not vanity. It is communication.'],
+    ['Antithesis', 'It was not vanity, but communication.'],
     ['Veto', 'Arguably the best option.'],
   ])('%s catches: %s', (rule, text) => {
     expect(rulesHit(text)).toEqual([rule]);
@@ -33,9 +50,50 @@ describe.skipIf(!hasVale)('prose rules', () => {
     '## TL;DR',
     '## Why not use the cloud?',
     'It was not ready, so we waited.',
+    'The build is not ready. They are still running the tests.',
+    'It started 3 ms – 5 ms after the first one.',
     'Run it with `a; b — c` and it works.',
     '```sh\nfoo; bar — baz\n```',
-  ])("leaves David's own style and code alone: %s", (text) => {
+  ])("leaves David's own style, numbers and code alone: %s", (text) => {
     expect(rulesHit(text)).toEqual([]);
+  });
+
+  it('checks Posts, not docs or fixtures', () => {
+    expect(rulesHit('One — two.', 'README.md')).toEqual([]);
+    expect(rulesHit('One — two.', 'src/content/posts/2026/kitchen-sink/index.md')).toEqual([]);
+  });
+
+  describe('pre-commit hook', () => {
+    const git = (...args: string[]) => execFileSync('git', args, { cwd: repo });
+    const hook = () => spawnSync('sh', ['.githooks/pre-commit'], { cwd: repo, encoding: 'utf8' });
+
+    beforeEach(() => {
+      git('init', '-q');
+      write('package.json', '{ "scripts": { "media:check": "true" } }');
+    });
+
+    it('judges the text being committed, not the copy on disk', () => {
+      write(POST, 'One — two.');
+      git('add', POST);
+      write(POST, 'One, two.');
+      expect(hook().status).not.toBe(0);
+
+      git('add', POST);
+      write(POST, 'One — two.');
+      expect(hook().status).toBe(0);
+    });
+
+    it('lets a warning through and leaves other commits alone', () => {
+      write(POST, 'It was flawless; it was broken.');
+      git('add', POST);
+      const warned = hook();
+      expect(warned.status).toBe(0);
+      expect(warned.stdout).toContain('Semicolon');
+
+      git('rm', '-q', '--cached', POST);
+      write('README.md', 'One — two.');
+      git('add', 'README.md');
+      expect(hook()).toMatchObject({ status: 0, stdout: '' });
+    });
   });
 });

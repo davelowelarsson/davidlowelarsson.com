@@ -1,5 +1,5 @@
 {
   "house_rules": [
-    "Post prose under src/content/posts is reviewed against .claude/skills/draft-post/VOICE.md. Vale has already checked the mechanical rules (see the checks summary), so look for what it cannot see: experiences, opinions or lessons David has not confirmed, and lines anyone could have written."
+    "Post prose under src/content/posts is reviewed against .claude/skills/draft-post/VOICE.md. If the checks summary has a Vale result for this version, skip the mechanical rules. Look above all for what Vale cannot see: experiences, opinions or lessons David has not confirmed, and lines anyone could have written."
   ]
 }

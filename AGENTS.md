@@ -63,6 +63,8 @@
   2. Run `npm run prose -- <post>` after every round of edits, and fix what it
      finds before David reads the text. In text David wrote himself, show him
      the finding instead of changing it. Don't bypass the pre-commit hook.
+     A warning is a question, not an order: judge it against `VOICE.md`. Vale
+     skips component attributes in `.mdx` (`caption`, `alt`), so read those.
   3. A clean run is not a review. Never give David an experience, opinion or
      lesson he hasn't told you about: ask him.
   4. In a cross-review of a Post, put the Vale result in the checks file and
